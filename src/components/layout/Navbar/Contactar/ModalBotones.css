@@ -1,0 +1,297 @@
+.btn-peel {
+
+
+  position:relative;
+
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+
+  gap:12px;
+
+
+  width:100%;
+
+
+  padding:15px;
+
+
+  border-radius:14px;
+
+
+  background:transparent;
+
+
+  color:white;
+
+
+  font-size:16px;
+
+  font-weight:700;
+
+
+  border:
+
+    1px solid rgba(0,229,255,.8);
+
+
+  cursor:pointer;
+
+
+  overflow:hidden;
+
+
+  isolation:isolate;
+
+
+  transition:.35s ease;
+
+
+}
+
+
+
+
+
+.btn-peel img {
+
+
+  width:26px;
+
+  height:26px;
+
+  object-fit:contain;
+
+
+}
+
+
+
+
+
+.btn-peel::before {
+
+
+  content:"";
+
+
+  position:absolute;
+
+
+  inset:-3px;
+
+
+  border-radius:inherit;
+
+
+  background:
+
+    conic-gradient(
+
+      transparent,
+
+      #00eaff,
+
+      #0066ff,
+
+      transparent
+
+    );
+
+
+  animation:
+
+    energia 3s linear infinite;
+
+
+  z-index:-2;
+
+
+}
+
+
+
+
+
+.btn-peel::after {
+
+
+  content:"";
+
+
+  position:absolute;
+
+
+  inset:2px;
+
+
+  border-radius:inherit;
+
+
+  background:#080b18;
+
+
+  z-index:-1;
+
+
+  transition:.5s;
+
+
+}
+
+
+
+
+
+.btn-peel:hover {
+
+
+  transform:
+
+    translateY(-4px)
+
+    scale(1.02);
+
+
+  color:#001018;
+
+
+  box-shadow:
+
+    0 15px 35px rgba(0,234,255,.35);
+
+
+}
+
+
+
+
+
+.btn-peel:hover::after {
+
+
+  background:
+
+    linear-gradient(
+
+      120deg,
+
+      #00eaff,
+
+      #0066ff
+
+    );
+
+
+  animation:
+
+    peelCarga .6s ease;
+
+
+}
+
+
+
+
+
+@keyframes energia {
+
+
+  to {
+
+    transform:rotate(360deg);
+
+  }
+
+}
+
+
+
+
+@keyframes peelCarga {
+
+
+  from {
+
+
+    clip-path:
+
+      polygon(
+
+        0 0,
+
+        0 0,
+
+        0 100%,
+
+        0 100%
+
+      );
+
+
+  }
+
+
+  to {
+
+
+    clip-path:
+
+      polygon(
+
+        0 0,
+
+        100% 0,
+
+        100% 100%,
+
+        0 100%
+
+      );
+
+
+  }
+
+
+}
+
+
+
+
+
+.btn-whatsapp::before {
+
+
+  background:
+
+    conic-gradient(
+
+      transparent,
+
+      #00eaff,
+
+      #25d366,
+
+      transparent
+
+    );
+
+
+}
+
+
+
+
+.btn-peel:active {
+
+
+  transform:
+
+    scale(.94);
+
+
+}

@@ -1,0 +1,241 @@
+.card-nav-container {
+  position: fixed;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  z-index: 99;
+}
+
+.card-nav {
+  height: 60px;
+  width: 100%;
+
+  background: rgba(255,255,255,0.45);
+
+  border-radius:14px;
+
+  overflow:hidden;
+  position:relative;
+
+  border:1px solid rgba(255,255,255,0.3);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.12);
+}
+
+
+.card-nav-top {
+
+  height:60px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:8px 12px 8px 20px;
+
+  position:absolute;
+
+  top:0;
+  left:0;
+  right:0;
+
+  z-index:5;
+
+}
+
+
+
+.hamburger-menu {
+
+  display:flex;
+  flex-direction:column;
+
+  gap:6px;
+
+  cursor:pointer;
+
+}
+
+
+.hamburger-line {
+
+  width:30px;
+  height:2px;
+
+  background:currentColor;
+
+  transition:.3s;
+
+}
+
+
+
+.hamburger-menu.open .hamburger-line:first-child {
+
+  transform:
+  translateY(4px)
+  rotate(45deg);
+
+}
+
+
+.hamburger-menu.open .hamburger-line:last-child {
+
+  transform:
+  translateY(-4px)
+  rotate(-45deg);
+
+}
+
+
+
+.card-nav-cta-button {
+
+ border:none;
+
+ padding:0 18px;
+
+ height:44px;
+
+ border-radius:10px;
+
+ font-weight:600;
+
+ cursor:pointer;
+
+}
+.card-nav-content {
+  position:absolute;
+  top:60px;
+  left:0;
+  right:0;
+
+  display:flex;
+  gap:12px;
+  padding:10px;
+
+  visibility:hidden;
+  pointer-events:none;
+}
+
+
+.card-nav.open .card-nav-content {
+
+ visibility:visible;
+
+ pointer-events:auto;
+
+}
+
+
+
+
+.nav-card {
+
+ flex:1;
+
+ height:170px;
+
+ border-radius:12px;
+
+ padding:16px;
+
+ display:flex;
+
+ flex-direction:column;
+
+}
+
+
+
+.nav-card-label {
+
+ font-size:22px;
+
+ font-weight:500;
+
+}
+
+
+
+.nav-card-links {
+
+ margin-top:auto;
+
+ display:flex;
+
+ flex-direction:column;
+
+ gap:8px;
+
+}
+
+
+
+
+.nav-card-link {
+
+ color:inherit;
+
+ text-decoration:none;
+
+ display:flex;
+
+ align-items:center;
+
+ gap:6px;
+
+ font-size:15px;
+
+}
+
+
+
+.nav-card-link:hover {
+
+ opacity:.7;
+
+}
+
+
+
+
+
+@media(max-width:768px){
+
+
+.card-nav-container{
+
+ width:90%;
+
+}
+
+
+
+.card-nav-content{
+
+ flex-direction:column;
+
+}
+
+
+
+.nav-card{
+
+ height:100px;
+
+}
+
+
+.card-nav-cta-button{
+
+ display:none;
+
+}
+
+
+
+}

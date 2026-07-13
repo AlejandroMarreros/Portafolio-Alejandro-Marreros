@@ -31,62 +31,102 @@ Quedo atento(a) a tu respuesta.
 
 
 
+
   const items = [
 
     {
-      label:"Sobre mí",
-      bgColor:"#1B1722",
-      textColor:"#fff",
-      links:[
+      label: "Inicio",
+      bgColor: "#111",
+      textColor: "#fff",
+      links: [
         {
-          label:"About",
-          href:"#about"
+          label: "Home",
+          href: "#home"
         }
       ]
     },
 
 
     {
-      label:"Proyectos",
-      bgColor:"#2F293A",
-      textColor:"#fff",
-      links:[
+      label: "Sobre mí",
+      bgColor: "#1B1722",
+      textColor: "#fff",
+      links: [
         {
-          label:"Projects",
-          href:"#projects"
+          label: "About",
+          href: "#about"
         }
       ]
     },
 
+    {
+      label: " Experiencia",
+      bgColor: "#2F293A",
+      textColor: "#fff",
+      links: [
+        {
+          label: "Experience",
+          href: "#experience"
+        }
+      ]
+    },
+    
+
 
     {
-      label:"Contacto",
-      bgColor:"#111",
-      textColor:"#fff",
-      links:[
+      label: "Proyectos",
+      bgColor: "#2F293A",
+      textColor: "#fff",
+      links: [
+        {
+          label: "Projects",
+          href: "#projects"
+        }
+      ]
+    },
+
+    {
+      label: "Preguntas frecuentes",
+      bgColor: "#111",
+      textColor: "#fff",
+      links: [
+        {
+          label: "FAQ",
+          href: "#faq"
+        }
+      ]
+    }
+    ,
+
+
+    {
+      label: "Contacto",
+      bgColor: "#111",
+      textColor: "#fff",
+      links: [
 
         {
-          label:"GitHub",
-          href:"https://github.com/AlejandroMarreros"
+          label: "GitHub",
+          href: "https://github.com/AlejandroMarreros"
         },
 
 
         {
-          label:"LinkedIn",
-          href:"https://www.linkedin.com/in/alejandro-marrero-gonzález-4ba545391?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/in/alejandro-marrero-gonzález-4ba545391?utm_source=share_via&utm_content=profile&utm_medium=member_android"
         },
 
 
         {
-          label:"Computrabajo",
-          href:"https://candidato.pe.computrabajo.com/candidate/home"
+          label: "Computrabajo",
+          href: "https://candidato.pe.computrabajo.com/candidate/home"
         },
 
 
         {
-          label:"Email",
-          href:"#",
-          onClick:(e)=>{
+          label: "Email",
+          href: "#",
+          onClick: (e) => {
             e.preventDefault();
             abrirModal();
           }
@@ -94,24 +134,23 @@ Quedo atento(a) a tu respuesta.
 
 
         {
-          label:"WhatsApp",
+          label: "WhatsApp",
           href:
-          `https://wa.me/51935976512?text=${encodeURIComponent(
-            mensajeWhatsApp
-          )}`
+            `https://wa.me/51935976512?text=${encodeURIComponent(
+              mensajeWhatsApp
+            )}`
         },
 
 
         {
-          label:"Vercel",
-          href:"https://vercel.com/alejandromarreros-projects"
+          label: "Vercel",
+          href: "https://vercel.com/alejandromarreros-projects"
         }
 
       ]
     }
 
   ];
-
 
 
   return (

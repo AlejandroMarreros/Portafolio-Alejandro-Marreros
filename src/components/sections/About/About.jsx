@@ -1,86 +1,130 @@
-import ElectricBorder from "../../ui/ElectricBorder";
+import ProfileHeroCard from "../Hero/ProfileHeroCard";
 import CenterFlow from "../../ui/CenterFlow";
+import NeonBorder from "../../ui/NeonBorder";
 import "./About.css";
 
 function About(){
 
-const technologies=[
+const skills=[
 {
-title:"Frontend",
-items:"React • TypeScript • JavaScript • Tailwind CSS"
+icon:"⚛",
+title:"Desarrollo web",
+subtitle:"Frontend",
+description:"Desarrollo de interfaces web modernas y responsivas.",
+tools:"React • JavaScript • TypeScript • Tailwind CSS"
 },
 {
-title:"Backend",
-items:"Node.js • Express • APIs REST"
+icon:"⚙",
+title:"Servidor",
+subtitle:"Backend",
+description:"Creación de APIs y servicios del lado servidor.",
+tools:"Node.js • Express • PostgreSQL • Oracle SQL"
 },
 {
-title:"Bases de datos",
-items:"PostgreSQL • Oracle SQL"
+icon:"🎨",
+title:"Interfaces",
+subtitle:"Frameworks UI",
+description:"Diseño con componentes reutilizables y modernos.",
+tools:"Material UI • Ant Design • React Bits • Aceternity UI"
 },
 {
+icon:"📦",
 title:"Herramientas",
-items:"Git • GitHub • Linux • Vercel"
+subtitle:"Librerías",
+description:"Herramientas para mejorar estructura y rendimiento.",
+tools:"React Router • Axios • Redux • Jest"
+},
+{
+icon:"🖥",
+title:"Entornos",
+subtitle:"Sistemas",
+description:"Entornos Linux para desarrollo y administración.",
+tools:"Linux • Rocky Linux"
+},
+{
+icon:"📚",
+title:"Explorando",
+subtitle:"Actualmente aprendiendo",
+description:"Tecnologías que estoy incorporando a mi stack.",
+tools:"Python • Django • Java"
 }
 ];
 
 return(
-<section className="about">
+<section id="about" className="about">
 
-<h2>
-Sobre mí
-</h2>
+<h2>Sobre mí</h2>
 
 <div className="about-layout">
 
-<div className="about-left">
+<div className="about-text-card">
+
+<NeonBorder>
 
 <div className="about-text">
 
 <p>
-Soy Zeus Marruecos, Junior Full Stack Developer y estudiante de Ingeniería de Desarrollo de Software en SENATI.
+Soy Zeus Marreros, Junior Full Stack Developer y estudiante de Ingeniería de Desarrollo de Software en SENATI.
 </p>
 
 <p>
-Mi interés por la programación nació de la curiosidad por entender cómo funcionan las aplicaciones y cómo el código puede convertirse en soluciones digitales reales.
+Desarrollo aplicaciones web modernas utilizando React, Node.js y bases de datos SQL, creando soluciones escalables y funcionales.
 </p>
 
 <p>
-Actualmente desarrollo aplicaciones web modernas combinando interfaces atractivas con arquitecturas backend organizadas. Me gusta crear proyectos limpios, escalables y mejorar constantemente mis habilidades aprendiendo nuevas tecnologías.
+Me enfoco en escribir código limpio, mejorar mis habilidades y transformar ideas en productos digitales.
 </p>
 
 <p>
-Me considero una persona adaptable, constante y orientada a resolver problemas. Disfruto investigar, optimizar código y transformar ideas en productos funcionales.
+Soy una persona adaptable, constante y orientada a resolver problemas mediante la tecnología.
 </p>
 
 </div>
 
+</NeonBorder>
 
-<div className="about-technologies">
+</div>
+
+<div className="about-profile">
+
+<ProfileHeroCard />
+
+</div>
+
+<div className="about-skills">
+
+<div className="skills-grid">
 
 {
-technologies.map((tech,index)=>(
+skills.map((skill,index)=>(
 
-<ElectricBorder
-key={index}
-color="#00aaff"
-speed={1.5}
-chaos={0.08}
-borderRadius={20}
->
+<NeonBorder key={index}>
 
-<div className="tech-card">
+<div className="skill-card">
+
+<div className="skill-icon">
+{skill.icon}
+</div>
 
 <h3>
-{tech.title}
+{skill.title}
 </h3>
 
+<h4>
+{skill.subtitle}
+</h4>
+
 <p>
-{tech.items}
+{skill.description}
 </p>
+
+<span>
+{skill.tools}
+</span>
 
 </div>
 
-</ElectricBorder>
+</NeonBorder>
 
 ))
 }
@@ -89,17 +133,11 @@ borderRadius={20}
 
 </div>
 
-
-<div className="about-right">
-
 <div className="about-flow-container">
 
 <CenterFlow />
 
 </div>
-
-</div>
-
 
 </div>
 

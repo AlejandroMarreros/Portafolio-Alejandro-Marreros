@@ -1,0 +1,95 @@
+.neon-button{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:10px 22px;
+border:1px solid rgba(0,140,255,.6);
+border-radius:20px;
+background:rgba(0,140,255,.05);
+color:#aaa;
+text-decoration:none;
+font-weight:600;
+font-size:14px;
+transition:.3s ease;
+position:relative;
+overflow:hidden;
+}
+
+
+.neon-button::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(0,234,255,.5),
+transparent
+);
+
+transform:translateX(-100%);
+
+transition:.5s;
+
+}
+
+
+.neon-button:hover::before{
+
+transform:translateX(100%);
+
+}
+
+
+
+.neon-button:hover{
+
+color:white;
+
+border-color:#00eaff;
+
+box-shadow:
+
+0 0 15px #008cff,
+
+0 0 35px rgba(0,234,255,.5);
+
+transform:translateY(-3px);
+
+}
+
+
+
+/* BOTON PRINCIPAL HERO */
+
+.neon-button.primary{
+
+background:#008cff;
+
+color:white;
+
+border-color:#008cff;
+
+box-shadow:
+
+0 0 20px rgba(0,140,255,.5);
+
+}
+
+
+
+.neon-button.primary:hover{
+
+background:#00eaff;
+
+color:#050505;
+
+box-shadow:
+
+0 0 30px #00eaff;
+
+}

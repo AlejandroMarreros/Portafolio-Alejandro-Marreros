@@ -2,6 +2,7 @@ import perfil from "../../../../assets/images/perfil.jpeg";
 import ElectricBorder from "../../../ui/ElectricBorder";
 import "./ProfileHeroCard.css";
 import senatiLogo from "../../../../assets/images/senati_logo-removebg-preview.png";
+
 function ProfileHeroCard() {
 
   const handleMouseMove = (e) => {
@@ -46,55 +47,54 @@ function ProfileHeroCard() {
         <div className="hover-glare" />
         <div className="reflective-border" />
 
-  <div className="profile-card-content">
+        <div className="profile-card-content">
 
-<div className="card-header">
+         <div className="card-header">
 
-  <img
-    src={senatiLogo}
-    className="senati-logo"
-    alt="SENATI"
-  />
+  <div className="logo-container">
+    <img
+      src={senatiLogo}
+      className="senati-logo"
+      alt="SENATI"
+    />
+    <div className="logo-line"></div>
+  </div>
 
   <span>
     Ingeniería de Desarrollo de Software
-    <br />
-    4.º ciclo
   </span>
 
 </div>
 
+          <div className="card-body">
 
-  <div className="card-body">
+            <h2>
+              Alejandro
+              <br />
+              Marreros
+            </h2>
 
-    <h2>
-      ZEUS
-      <br />
-      MARRUECOS
-    </h2>
+            <p>
+              JUNIOR DEVELOPER
+            </p>
 
-    <p>
-      JUNIOR DEVELOPER
-    </p>
+          </div>
 
-  </div>
+          <div className="card-footer">
 
+            <span>
+              React · Node · TS
+              <br />
+              <span>FULLSTACK-001</span>
+            </span>
 
-  <div className="card-footer">
+            <span>
+              ●
+            </span>
 
-    <span>
-      React · Node · TS
-      <br />
-       <span>FULLSTACK-001</span>
-    </span>
+          </div>
 
-    <span>
-      ●
-    </span>
-
-  </div>
-
-</div>
+        </div>
 
       </div>
     </ElectricBorder>

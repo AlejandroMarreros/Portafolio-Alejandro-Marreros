@@ -1,0 +1,231 @@
+/* ==========================================================================
+   ESTADO BASE: APARECE CON EL SCROLL (APLICA BLUR Y DESPLAZAMIENTO)
+   ========================================================================== */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(60px) scale(0.96);
+  filter: blur(8px);
+  transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+}
+
+/* ESTADO ACTIVO: CUANDO EL INTERSECTION OBSERVER ENTRA EN PANTALLA */
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* ==========================================================================
+   ASIGNACIÓN DE ANIMACIÓN FLOTANTE (POR DEFECTO EN REPOSO)
+   ========================================================================== */
+.scroll-reveal.active .experience-card,
+.scroll-reveal.active .skill-card,
+.scroll-reveal.active .project-card {
+  animation: cardFloat 4s ease-in-out infinite;
+  /* Transición fluida para que los efectos de hover/active entren y salgan suavemente */
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              box-shadow 0.3s ease, 
+              filter 0.3s ease;
+}
+
+/* CARDS DESTACADAS (PRIMERAS EN LA LISTA) */
+.scroll-reveal.active .experience-card:first-child,
+.scroll-reveal.active .skill-card:first-child,
+.scroll-reveal.active .project-card:first-child {
+  animation: cardFloatBig 4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   EFECTO INTERACTIVO MEJORADO: CURSOR (MOUSE) Y DEDO (TOUCH INTERACTIVO)
+   ========================================================================== */
+.scroll-reveal.active .experience-card:hover,
+.scroll-reveal.active .skill-card:hover,
+.scroll-reveal.active .project-card:hover,
+.scroll-reveal.active .experience-card:active,
+.scroll-reveal.active .skill-card:active,
+.scroll-reveal.active .project-card:active {
+  /* Congela el bucle flotante en su posición actual */
+  animation-play-state: paused; 
+  
+  /* Elevación física sobre el plano */
+  transform: translateY(-20px) scale(1.05) !important;
+  
+  /* NUEVO: Sombra profunda combinada con un aura neón/resplandor estético */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18), 
+              0 0 25px rgba(0, 123, 255, 0.35) !important;
+              
+  /* NUEVO: Sube la luz interna de los textos e imágenes de la card un 10% */
+  filter: brightness(1.10) !important;
+  
+  /* Capa de prioridad visual para que se superponga a los elementos de al lado */
+  z-index: 10;
+  position: relative;
+}
+
+/* ==========================================================================
+   KEYFRAMES DE ANIMACIONES EN REPOSO (ESCRITORIO)
+   ========================================================================== */
+@keyframes cardFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes cardFloatBig {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-25px) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   RESPONSIVE (OPTIMIZADO PARA MÓVILES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 700px) {
+  .scroll-reveal {
+    transform: translateY(40px) scale(0.98);
+    filter: blur(5px);
+  }
+
+  .scroll-reveal.active .experience-card,
+  .scroll-reveal.active .skill-card,
+  .scroll-reveal.active .project-card {
+    animation: cardFloatMobile 4s ease-in-out infinite;
+  }
+
+  .scroll-reveal.active .experience-card:first-child,
+  .scroll-reveal.active .skill-card:first-child,
+  .scroll-reveal.active .project-card:first-child {
+    animation: cardFloatMobileBig 4s ease-in-out infinite;
+  }
+
+  /* EFECTO INTERACTIVO EN MÓVILES (ADAPTADO AL TACTO) */
+  .scroll-reveal.active .experience-card:hover,
+  .scroll-reveal.active .skill-card:hover,
+  .scroll-reveal.active .project-card:hover,
+  .scroll-reveal.active .experience-card:active,
+  .scroll-reveal.active .skill-card:active,
+  .scroll-reveal.active .project-card:active {
+    /* Desplazamiento controlado para pantallas pequeñas */
+    transform: translateY(-10px) scale(1.02) !important;
+    
+    /* Resplandor adaptado para evitar saturación de color en pantallas móviles */
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.18), 
+                0 0 15px rgba(0, 123, 255, 0.25) !important;
+                
+    filter: brightness(1.08) !important;
+  }
+}
+
+/* KEYFRAMES DE ANIMACIONES EN REPOSO (MÓVIL) */
+@keyframes cardFloatMobile {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes cardFloatMobileBig {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-16px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================
+   EFECTO DE CARGA INTERNA AL PRESIONAR CARD
+   ========================================================== */
+
+.project-card,
+.skill-card,
+.experience-card,
+.faq-item,
+.contact-card {
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Capa de carga interna */
+.project-card:active::before,
+.skill-card:active::before,
+.experience-card:active::before,
+.faq-item:active::before,
+.contact-card:active::before {
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-120%;
+
+  width:80%;
+  height:100%;
+
+  background:
+  linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,.15) 45%,
+    rgba(0,180,255,.35) 50%,
+    transparent 60%
+  );
+
+  transform:skewX(-20deg);
+
+  animation:
+  cardScan .7s ease forwards;
+
+  pointer-events:none;
+
+}
+
+
+@keyframes cardScan {
+
+0%{
+  left:-120%;
+}
+
+100%{
+  left:150%;
+}
+
+}
+
+.project-card:active::after,
+.skill-card:active::after,
+.experience-card:active::after,
+.faq-item:active::after,
+.contact-card:active::after {
+
+content:"";
+
+position:absolute;
+
+bottom:0;
+left:0;
+
+height:3px;
+width:0%;
+
+background:#00aaff;
+
+box-shadow:
+0 0 10px #00aaff;
+
+animation:
+loadingBar .8s ease;
+
+}
+
+
+@keyframes loadingBar {
+
+from{
+width:0%;
+}
+
+to{
+width:100%;
+}
+
+}

@@ -153,27 +153,19 @@ Quedo atento(a) a tu respuesta.
   ];
 
 
-  return (
+return (
+  <CardNav
+    items={items}
+    baseColor="#fff"
+    menuColor="#000"
+    buttonBgColor="#111"
+    buttonTextColor="#fff"
+    abierto={abierto}
+    setAbierto={setAbierto}
+    logoUrl="/src/assets/logoCapibaraNeondoble.svg" // Modifica esto dinámicamente usando tu estado
+  />
+);
 
-    <CardNav
-
-      items={items}
-
-      baseColor="#fff"
-
-      menuColor="#000"
-
-      buttonBgColor="#111"
-
-      buttonTextColor="#fff"
-
-      abierto={abierto}
-
-      setAbierto={setAbierto}
-
-    />
-
-  );
 
 };
 

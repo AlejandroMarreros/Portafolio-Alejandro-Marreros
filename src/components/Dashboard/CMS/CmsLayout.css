@@ -1,0 +1,55 @@
+.cms-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #050505;
+  color: #ffffff;
+  font-family: "Courier New", monospace;
+}
+
+
+.cms-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+
+.dashboard-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(0,85,255,0.15),
+      transparent 40%
+    ),
+    #050505;
+}
+
+
+/* ========================= */
+/* VERSION MOVIL */
+/* ========================= */
+
+@media(max-width:768px){
+
+  .cms-layout {
+    display: block;
+    width: 100%;
+  }
+
+
+  .cms-main {
+    width: 100%;
+  }
+
+
+  .dashboard-content {
+    padding: 15px;
+    width: 100%;
+  }
+
+}

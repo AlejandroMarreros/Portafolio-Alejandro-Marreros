@@ -1,0 +1,395 @@
+.cyber-form {
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:20px;
+
+}
+
+
+
+.form-group {
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:8px;
+
+}
+
+
+
+.form-label {
+
+  color:#00aaff;
+
+  font-size:.85rem;
+
+  font-weight:bold;
+
+  letter-spacing:1px;
+
+}
+
+
+
+.cyber-input,
+.cyber-textarea,
+.cyber-select {
+
+
+  width:100%;
+
+
+  background:#050505;
+
+
+  color:white;
+
+
+  border:
+
+    1px solid #0055ff;
+
+
+  padding:14px;
+
+
+  border-radius:8px;
+
+
+  font-family:"Courier New", monospace;
+
+
+  outline:none;
+
+
+  transition:.3s;
+
+
+}
+
+
+
+.cyber-input:focus,
+.cyber-textarea:focus,
+.cyber-select:focus {
+
+
+  border-color:#00ffff;
+
+
+  box-shadow:
+
+    0 0 15px rgba(0,255,255,.5);
+
+
+}
+
+
+
+.cyber-textarea {
+
+
+  min-height:130px;
+
+
+  resize:vertical;
+
+
+}
+
+
+
+.cyber-select {
+
+
+  cursor:pointer;
+
+}
+
+
+
+.cyber-file {
+
+
+  background:#000;
+
+
+  color:#00aaff;
+
+
+  border:
+
+    1px dashed #0055ff;
+
+
+  padding:15px;
+
+
+  border-radius:8px;
+
+
+  cursor:pointer;
+
+
+}
+
+
+
+.cyber-checkbox {
+
+
+  display:flex;
+
+
+  align-items:center;
+
+
+  gap:10px;
+
+
+  color:white;
+
+
+}
+
+
+
+.cyber-checkbox input {
+
+
+  width:18px;
+
+
+  height:18px;
+
+
+  accent-color:#0055ff;
+
+
+}
+
+
+
+
+
+.form-actions {
+
+
+  display:flex;
+
+
+  gap:15px;
+
+
+  margin-top:20px;
+
+
+}
+
+
+
+
+.btn-save {
+
+
+  background:
+
+    rgba(0,255,120,.1);
+
+
+  border:
+
+    1px solid #00ff88;
+
+
+  color:#00ff88;
+
+
+  padding:12px 25px;
+
+
+  border-radius:8px;
+
+
+  cursor:pointer;
+
+
+  font-weight:bold;
+
+
+}
+
+
+
+.btn-save:hover {
+
+
+  background:#00ff88;
+
+
+  color:#000;
+
+
+  box-shadow:
+
+    0 0 20px #00ff88;
+
+
+}
+
+
+
+
+.btn-delete {
+
+
+  background:
+
+    rgba(255,0,85,.1);
+
+
+  border:
+
+    1px solid #ff0055;
+
+
+  color:#ff0055;
+
+
+  padding:12px 25px;
+
+
+  border-radius:8px;
+
+
+  cursor:pointer;
+
+
+}
+
+
+
+.btn-delete:hover {
+
+
+  background:#ff0055;
+
+
+  color:white;
+
+
+  box-shadow:
+
+    0 0 20px #ff0055;
+
+
+}
+
+
+
+
+.btn-add {
+
+
+  background:
+
+    rgba(0,85,255,.2);
+
+
+  border:
+
+    1px solid #0055ff;
+
+
+  color:#00aaff;
+
+
+  padding:14px 25px;
+
+
+  border-radius:8px;
+
+
+  cursor:pointer;
+
+
+  font-weight:bold;
+
+
+}
+
+
+
+.btn-add:hover {
+
+
+  background:#0055ff;
+
+
+  color:white;
+
+
+  box-shadow:
+
+    0 0 20px #0055ff;
+
+
+}
+
+
+
+
+.upload-preview {
+
+
+  width:180px;
+
+
+  height:180px;
+
+
+  border:
+
+    1px solid #0055ff;
+
+
+  background:#000;
+
+
+  display:flex;
+
+
+  justify-content:center;
+
+
+  align-items:center;
+
+
+  overflow:hidden;
+
+
+  border-radius:10px;
+
+
+}
+
+
+
+.upload-preview img {
+
+
+  max-width:100%;
+
+
+  max-height:100%;
+
+
+  object-fit:contain;
+
+
+}

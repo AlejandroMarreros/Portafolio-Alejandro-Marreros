@@ -1,0 +1,187 @@
+.loader-screen{
+    position:fixed;
+    inset:0;
+    background:#070707;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+#container{
+    width:500px;
+    min-height:650px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.loading-title{
+    font-family:sans-serif;
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:4px;
+    color:#bdbdbd;
+    margin-bottom:25px;
+}
+
+.logo-container{
+    position:relative;
+    width:360px;
+    height:360px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.loader-logo{
+    position:absolute;
+    width:220px;
+    height:auto;
+    z-index:100;
+    animation:pulse 2s ease-in-out infinite;
+    filter:
+        drop-shadow(0 0 12px #00c8ff)
+        drop-shadow(0 0 28px #00c8ff)
+        drop-shadow(0 0 50px rgba(0,200,255,.8));
+}
+
+.loading-circle{
+    position:absolute;
+    border-radius:50%;
+    border-style:solid;
+    border-width:5px;
+    border-right-color:transparent;
+    border-bottom-color:transparent;
+}
+
+.sp1{
+    width:330px;
+    height:330px;
+    border-top-color:#ff3131;
+    border-left-color:#ff3131;
+    animation:spin 3s linear infinite;
+}
+
+.sp2{
+    width:290px;
+    height:290px;
+    border-top-color:#ffd500;
+    border-left-color:#ffd500;
+    animation:spinReverse 2.4s linear infinite;
+}
+
+.sp3{
+    width:250px;
+    height:250px;
+    border-top-color:#ffffff;
+    border-left-color:#ffffff;
+    animation:spin 1.8s linear infinite;
+}
+
+.logo-container::after{
+    content:"";
+    position:absolute;
+    width:370px;
+    height:370px;
+    border-radius:50%;
+    border:5px solid;
+    border-top-color:#00a2ff;
+    border-left-color:#00a2ff;
+    border-right-color:transparent;
+    border-bottom-color:transparent;
+    animation:spinReverse 3.8s linear infinite;
+}
+.brand-name{
+    margin-top:18px;
+    font-family:"Poppins",sans-serif;
+    font-size:42px;
+    font-weight:900;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    line-height:1;
+    background:linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #eafcff 20%,
+        #8be8ff 45%,
+        #00b8ff 70%,
+        #ffffff 100%
+    );
+    background-size:250%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:brandGlow 3s linear infinite;
+    text-shadow:
+        0 0 8px rgba(255,255,255,.35),
+        0 0 20px rgba(0,184,255,.55),
+        0 0 40px rgba(0,184,255,.45);
+}
+
+.brand-name span{
+    font-weight:900;
+}
+
+.loading-text{
+    margin-top:18px;
+    font-family:sans-serif;
+    font-size:18px;
+    letter-spacing:3px;
+    color:transparent;
+    background:linear-gradient(90deg,#ff3131,#ffd500,#ffffff,#00a2ff,#ff3131);
+    background-size:300%;
+    background-clip:text;
+    -webkit-background-clip:text;
+    animation:load-loop 2s linear infinite;
+}
+
+.loader-bar{
+    margin-top:25px;
+    width:260px;
+    height:5px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.loader-bar span{
+    display:block;
+    width:40%;
+    height:100%;
+    background:linear-gradient(90deg,#ff3131,#ffd500,#ffffff,#00a2ff);
+    animation:loading 1.5s infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+@keyframes spinReverse{
+    from{transform:rotate(360deg);}
+    to{transform:rotate(0deg);}
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+@keyframes loading{
+    from{transform:translateX(-120%);}
+    to{transform:translateX(350%);}
+}
+
+@keyframes load-loop{
+    from{background-position:100%;}
+    to{background-position:-100%;}
+}
+
+@keyframes brandGlow{
+    0%{background-position:0%;}
+    50%{background-position:100%;}
+    100%{background-position:0%;}
+}

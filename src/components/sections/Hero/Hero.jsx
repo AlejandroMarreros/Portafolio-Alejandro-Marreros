@@ -1,71 +1,155 @@
+import {useState,useEffect} from "react";
 import BlurText from "../../ui/BlurText";
 import SplashCursor from "../../ui/SplashCursor";
 import Lightning from "../../ui/Lightning";
 import "./Hero.css";
+import heroMobile from "../../../assets/fondo-HERO.jpg";
 
-function Hero() {
-  const handleAnimationComplete = () => {
-    console.log("Animación terminada");
-  };
+function Hero({data}){
 
-  return (
-   <section id="home" className="hero">
-      <SplashCursor />
-      <Lightning hue={260} xOffset={0} speed={1} intensity={1} size={1} />
+const[isMobile,setIsMobile]=useState(window.innerWidth<=768);
+const[scrollProgress,setScrollProgress]=useState(0);
 
-      <div className="hero-layout">
-        <div className="hero-content">
+useEffect(()=>{
+const handleResize=()=>setIsMobile(window.innerWidth<=768);
+window.addEventListener("resize",handleResize);
+return()=>window.removeEventListener("resize",handleResize);
+},[]);
 
-          {/* Badge de Disponibilidad */}
-          <div className="hero-badge">
-            <span className="badge-dot"></span>
-            Disponible para trabajar
-          </div>
+useEffect(()=>{
 
-          <BlurText
-            text="Desarrollo soluciones web modernas y escalables"
-            delay={150}
-            animateBy="words"
-            direction="top"
-            onAnimationComplete={handleAnimationComplete}
-            className="hero-title"
-          />
+const handleScroll=()=>{
 
-          <BlurText
-            text="Full Stack Developer Junior especializado en aplicaciones web modernas, interfaces escalables y soluciones digitales."
-            delay={100}
-            animateBy="words"
-            direction="top"
-            className="hero-description"
-          />
+const progress=Math.min(
+window.scrollY / window.innerHeight,
+1
+);
 
-          {/* Botones de Acción (CTAs) */}
-          <div className="hero-actions">
+setScrollProgress(progress);
 
-            <a href="#projects" className="neon-button primary">
-              Ver Proyectos
-            </a>
+};
 
-            <a href="#contact" className="neon-button">
-              Contáctame
-            </a>
+window.addEventListener("scroll",handleScroll,{passive:true});
 
-          </div>
-          {/* Reemplazo: Enfoque y Valores Profesionales */}
-          <div className="hero-focus">
-            <span>Mi Enfoque de Desarrollo:</span>
-            <div className="focus-tags">
-              <i className="focus-tag">⚡ Rendimiento Óptimo</i>
-              <i className="focus-tag">🛡️ Código Limpio y Seguro</i>
-              <i className="focus-tag">📱 Diseño Responsivo</i>
-              <i className="focus-tag">🚀 Escalabilidad</i>
-            </div>
-          </div>
+return()=>window.removeEventListener("scroll",handleScroll);
 
-        </div>
-      </div>
-    </section>
-  );
+},[]);
+
+const handleAnimationComplete=()=>{
+console.log("Animación terminada");
+};
+
+if(!data||!data.visible){
+return null;
+}
+
+return(
+<section id="home" className="hero">
+
+<SplashCursor/>
+
+{isMobile?(
+<img
+src={heroMobile}
+alt="Fondo Hero"
+className="hero-mobile-bg"
+/>
+):(
+<Lightning
+hue={260}
+xOffset={0}
+speed={0.6}
+intensity={0.8}
+size={0.8}
+/>
+)}
+
+<div
+className="hero-layout"
+style={{
+"--scroll-progress":scrollProgress
+}}
+>
+
+<div className="hero-content">
+
+{data.badge?.active&&(
+<div className="hero-badge">
+<span className="badge-dot"></span>
+{data.badge.text}
+</div>
+)}
+
+<BlurText
+text={data.title}
+delay={150}
+animateBy="words"
+direction="top"
+onAnimationComplete={handleAnimationComplete}
+className="hero-title"
+/>
+
+<BlurText
+text={data.description}
+delay={100}
+animateBy="words"
+direction="top"
+className="hero-description"
+/>
+
+<div className="hero-actions">
+
+{data.buttons?.map(button=>(
+<a
+key={button.id}
+href={button.url}
+className="neon-button"
+>
+{button.text}
+</a>
+))}
+
+</div>
+
+<div className="hero-focus">
+
+<span>{data.focusTitle}</span>
+
+<div className="focus-tags">
+
+{data.focusTags?.map(tag=>(
+
+<i
+key={tag.id}
+className="focus-tag"
+>
+
+{tag.type==="emoji"&&tag.icon}
+
+{(tag.type==="svg"||tag.type==="url")&&(
+<img
+src={tag.icon}
+alt={tag.text}
+/>
+)}
+
+{tag.text}
+
+</i>
+
+))}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+);
+
 }
 
 export default Hero;

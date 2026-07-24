@@ -1,62 +1,74 @@
-import {useState} from "react";
+import React,{useState,useEffect} from "react";
+import FloatingContact from "./components/ui/Button";
+import AppRoutes from "./routes/AppRoutes";
 
-import Navbar from "./components/layout/Navbar";
-import ModalContacto from "./components/layout/Navbar/Contactar/ModalContacto";
+import {initialPortfolioState} from "./data/portfolioData";
 
-import Hero from "./components/sections/Hero";
-import About from "./components/sections/About";
+import Loader from "./components/ui/Loader/Loader";
 
-import Experience from "./components/sections/Experience";
-import Contact from "./components/sections/Contact";
-
-
-import Footer from "./components/layout/Footer";
 
 function App(){
 
-const [mostrarContacto,setMostrarContacto]=useState(false);
-const [navbarAbierto,setNavbarAbierto]=useState(false);
+const [loading,setLoading]=useState(true);
 
-const abrirContacto=()=>{
-setNavbarAbierto(false);
-setMostrarContacto(true);
-};
+const [isAdminMode,setIsAdminMode]=useState(false);
 
-return(
-<div>
 
-<Navbar
-abierto={navbarAbierto}
-setAbierto={setNavbarAbierto}
-abrirContacto={abrirContacto}
-/>
-
-<Hero/>
-
-<About/>
+const [portfolioData,setPortfolioData]=useState(
+initialPortfolioState
+);
 
 
 
+useEffect(()=>{
+
+const timer=setTimeout(()=>{
+
+setLoading(false);
+
+},1800);
 
 
-<Experience/>
-
-<Contact/>
+return()=>clearTimeout(timer);
 
 
+},[]);
 
-<Footer/>
 
-{
-mostrarContacto &&
-<ModalContacto
-cerrar={()=>setMostrarContacto(false)}
-/>
+
+if(loading){
+
+return <Loader/>;
+
 }
 
-</div>
+
+
+return(
+
+<>
+
+<AppRoutes
+
+portfolioData={portfolioData}
+
+setPortfolioData={setPortfolioData}
+
+isAdmin={isAdminMode}
+
+setIsAdmin={setIsAdminMode}
+
+/>
+
+
+<FloatingContact/>
+
+
+</>
+
 );
 
 }
+
 
 export default App;

@@ -1,0 +1,1222 @@
+Perfecto. Es buena idea guardar sesión del proyecto antes de seguir porque ya estamos entrando en una fase donde hay muchas piezas conectadas. Te dejo el resumen estructurado para que la próxima continuación parta desde aquí.
+
+Proyecto: Portafolio + CMS Full Stack
+Objetivo general
+
+Tienes un portafolio público con un panel CMS propio.
+
+La idea final:
+
+CMS Administrador
+        |
+        |
+        ↓
+portfolioData (estado global)
+        |
+        |
+        ↓
+Página pública
+
+El administrador podrá modificar:
+
+Nombre
+Logo
+Hero
+Sobre mí
+Experiencia
+Proyectos
+Tecnologías
+Footer
+Contacto
+
+Sin tocar código.
+
+Estructura actual del proyecto
+Parte pública
+src/components/
+
+sections/
+
+Hero
+About
+Experience
+Projects
+Contact
+
+layout/
+
+Navbar
+Footer
+
+ui/
+
+NeonBorder
+Lightning
+Loader
+
+Esta parte es lo que ve el visitante.
+
+Parte CMS
+src/components/
+
+cms/
+
+Login
+
+
+Dashboard/
+
+CMS/
+
+CmsLayout.jsx
+
+pages/
+
+HeroPage.jsx
+AboutPage.jsx
+ExperiencePage.jsx
+ProjectsPage.jsx
+TechnologiesPage.jsx
+FooterPage.jsx
+
+Esta parte es el administrador.
+
+Lo que ya avanzamos
+1. App.jsx
+
+Estado global creado:
+
+const [portfolioData,setPortfolioData]=useState(
+initialPortfolioState
+);
+
+Correcto.
+
+Ahora App controla:
+
+modo público
+modo administrador
+modal contacto
+login
+datos globales
+2. portfolioData.js
+
+Ya empezamos a convertir los datos estáticos en datos dinámicos.
+
+Antes:
+
+Projects.jsx
+     |
+     |
+     datos escritos dentro del componente
+
+Ahora:
+
+portfolioData.js
+       |
+       |
+Projects.jsx
+
+Esto es correcto.
+
+División importante que detectamos
+
+Actualmente tienes componentes que mezclan información.
+
+Ejemplo:
+
+Experience
+
+Antes:
+
+Experience
+
+- Formación
+- Certificaciones
+- Experiencia laboral
+- Objetivo profesional
+
+Todo junto.
+
+Mejor:
+
+Experience
+
+├── Perfil profesional
+├── Formación académica
+├── Certificaciones
+├── Experiencia laboral
+└── Administración sistemas
+Projects
+
+Antes:
+
+Projects
+
+- imagen
+- descripción
+- botones
+- tecnologías
+
+Todo dentro.
+
+Mejor:
+
+Projects
+
+Proyecto
+ |
+ ├── Información
+ |
+ ├── Galería
+ |
+ ├── Tecnologías
+ |
+ ├── Demo
+ |
+ └── Github
+Estado actual de Projects
+
+Ya hicimos:
+
+✅ App.jsx envía:
+
+<Projects
+projects={portfolioData.projects}
+/>
+
+✅ Projects.jsx recibe:
+
+function Projects({projects})
+
+✅ Usa:
+
+projects.filter(project=>project.visible)
+
+✅ Ya depende del CMS.
+
+Estado actual de Experience
+
+Ya hicimos:
+
+function Experience({data})
+
+y recibe:
+
+portfolioData.experience
+
+También tiene:
+
+visible:true
+
+e items dinámicos.
+
+Pendientes de la Fase 3
+Fase 3: Terminar conexión CMS
+1. Resolver error crítico primero
+
+Error:
+
+TechnologiesPage.jsx doesn't provide an export named default
+
+Significa:
+
+Dashboard.jsx tiene:
+
+import TechnologiesPage from "./pages/TechnologiesPage";
+
+pero TechnologiesPage.jsx no tiene:
+
+export default TechnologiesPage;
+
+Solución:
+
+Crear mínimo:
+
+function TechnologiesPage(){
+
+return(
+<div>
+<h2>Tecnologías</h2>
+</div>
+);
+
+}
+
+export default TechnologiesPage;
+
+Aunque esté vacío, debe exportar.
+
+Error:
+TypeError: can't access property "runtime", browser is undefined
+contextmenuhlpr.js
+
+Este NO parece venir de tu código React.
+
+Normalmente viene de:
+
+extensión del navegador
+plugin
+herramienta de desarrollo
+
+No afecta Vite.
+
+Primero ignorarlo.
+
+El importante es:
+
+TechnologiesPage.jsx
+Orden recomendado para continuar
+Paso 1
+
+Arreglar errores de compilación.
+
+Prioridad:
+
+TechnologiesPage export default
+
+Ver que carga:
+
+localhost:5173
+Paso 2
+
+Terminar sección Experience pública.
+
+Agregar:
+
+iconos
+imágenes
+layout mitad texto mitad imagen
+visible
+orden
+
+Modelo:
+
+{
+id:1,
+title:"",
+description:"",
+icon:"",
+image:"",
+visible:true,
+order:1
+}
+Paso 3
+
+Terminar Projects público.
+
+Agregar:
+
+gallery:[]
+technologies:[]
+featured:true
+order:1
+Paso 4
+
+Crear CMS ProjectsPage
+
+Funciones:
+
++ Nuevo proyecto
+
+Editar
+
+Eliminar
+
+Cambiar imagen
+
+Cambiar tecnologías
+
+Activar visible
+
+Ordenar
+
+Guardar
+Paso 5
+
+Crear CMS ExperiencePage
+
+Funciones:
+
+Agregar experiencia
+
+Editar
+
+Eliminar
+
+Cambiar icono
+
+Subir imagen
+
+Ordenar
+
+Visible
+Paso 6
+
+Persistencia
+
+Actualmente:
+
+useState
+
+Al cerrar pierde cambios.
+
+Después:
+
+localStorage
+
+Luego:
+
+Base de datos
+Mi recomendación técnica
+
+No hagas todo el CMS todavía.
+
+Primero dejar:
+
+PUBLICO 100% DINÁMICO
+
+Porque el CMS depende de eso.
+
+Orden correcto:
+
+1. Arreglar errores
+        ↓
+2. Projects terminado
+        ↓
+3. Experience terminado
+        ↓
+4. Technologies terminado
+        ↓
+5. CMS CRUD
+        ↓
+6. Guardado permanente
+Próxima sesión empezaríamos desde:
+
+FASE 3 - Paso 1:
+Arreglar TechnologiesPage.jsx y revisar Dashboard.jsx.
+
+Después seguimos con la separación profesional de Experience y Projects.
+
+
+no se se si tuviste en cuenta esto Lo que falta hacer en Projects (siguiente fase)
+1. Mejorar portfolioData.js
+
+Ahora tus proyectos están incompletos para un CMS.
+
+Actualmente:
+
+{
+title:"",
+description:"",
+image:"",
+github:"",
+url:"",
+visible:true
+}
+
+Yo agregaría:
+
+{
+id:1,
+title:"",
+description:"",
+image:"",
+gallery:[],
+technologies:[],
+github:"",
+url:"",
+featured:false,
+visible:true
+}
+
+Porque un proyecto real puede tener:
+
+varias capturas
+lista de tecnologías
+proyecto destacado
+orden personalizado
+2. Crear ProjectsPage.jsx dentro del CMS
+
+Ruta:
+
+components/Dashboard/CMS/pages/ProjectsPage.jsx
+
+Ahí tendrás:
+
+✅ Nuevo proyecto
+✅ Editar proyecto
+✅ Eliminar proyecto
+✅ Subir imagen
+✅ Cambiar tecnologías
+✅ Cambiar enlaces
+✅ Activar/desactivar visible
+✅ Ordenar proyectos
+
+3. Conectar CMS con estado global
+
+En CmsLayout.jsx debe existir algo como:
+
+setPortfolioData({
+...portfolioData,
+projects:nuevosProyectos
+})
+
+para que al guardar cambie la página pública.
+
+4. Persistencia
+
+Ahora mismo si refrescas la página:
+
+F5
+
+pierdes los cambios.
+
+Después agregaremos:
+
+localStorage (rápido)
+o
+Firebase / Supabase / API propia (profesional)
+
+Mi recomendación de orden:
+
+✅ Projects público (terminado)
+➡️ Ahora hacer Experience público igual
+➡️ Luego crear ProjectsPage.jsx CMS
+➡️ Luego ExperiencePage.jsx CMS
+➡️ Luego tecnologías
+➡️ Luego About/Hero/Footer
+
+El siguiente archivo que tocaría es Experience.jsx, porque ya tienes casi la misma estructura que Projects y será más rápido conectarlo al CMS.     pero te lo paso porciacasoa un no hago eso
+
+
+
+
+
+
+
+Perfecto. Dejo la guía de continuidad completa para la próxima sección. Esta será nuestra referencia del proyecto para continuar sin perder la organización.
+
+PROYECTO: PORTAFOLIO FULL STACK + CMS ADMINISTRABLE
+Objetivo final
+
+Construir un portafolio profesional donde:
+
+La página pública muestra la información.
+El administrador modifica todo desde un CMS.
+Los cambios se reflejan automáticamente.
+Los datos no están escritos dentro de los componentes.
+Todo queda preparado para guardar en base de datos posteriormente.
+
+Flujo final:
+
+CMS ADMIN
+      |
+      |
+      ↓
+portfolioData (estado global)
+      |
+      |
+      ↓
+App.jsx
+      |
+      |
+      ├── Hero
+      ├── About
+      ├── Experience
+      ├── Projects
+      ├── Contact
+      └── Footer
+ESTADO ACTUAL DEL PROYECTO
+Lo que ya existe
+Página pública
+src/components/
+
+sections/
+
+├── Hero
+│   ├── Hero.jsx
+│   ├── Hero.css
+│   └── ProfileHeroCard.jsx
+│
+├── About
+│   ├── About.jsx
+│   └── About.css
+│
+├── Experience
+│   ├── Experience.jsx
+│   └── Experience.css
+│
+├── Projects
+│   ├── Projects.jsx
+│   └── Projects.css
+│
+└── Contact
+    ├── Contact.jsx
+    └── Contact.css
+
+
+layout/
+
+├── Navbar
+│
+└── Footer
+
+
+ui/
+
+├── NeonBorder
+├── Lightning
+├── BlurText
+├── SplashCursor
+├── ElectricBorder
+├── CenterFlow
+└── Loader
+CMS ACTUAL
+
+Existe:
+
+src/components/
+
+Dashboard/
+
+└── CMS/
+
+    ├── CmsLayout.jsx
+
+    └── pages/
+
+        ├── HeroPage.jsx
+        ├── AboutPage.jsx
+        ├── ExperiencePage.jsx
+        ├── ProjectsPage.jsx
+        ├── TechnologiesPage.jsx
+        └── FooterPage.jsx
+
+Todavía incompleto.
+
+PROBLEMA ACTUAL
+
+Hay información mezclada.
+
+Ejemplo actual:
+
+About.jsx
+
+const skills=[
+ ...
+]
+
+Eso significa:
+
+❌ El CMS no puede modificarlo.
+
+Debe quedar:
+
+portfolioData.js
+
+        |
+        |
+        ↓
+
+About.jsx
+NUEVA ESTRUCTURA FINAL
+
+Después de separar todo:
+
+src
+
+├── data
+│
+│   └── portfolioData.js
+│
+│
+├── components
+│
+│
+├── sections
+│
+│   ├── Hero
+│   │
+│   │   ├── Hero.jsx
+│   │   ├── Hero.css
+│   │   └── ProfileHeroCard.jsx
+│   │
+│   │
+│   ├── About
+│   │
+│   │   ├── About.jsx
+│   │   └── About.css
+│   │
+│   │
+│   ├── Experience
+│   │
+│   │   ├── Experience.jsx
+│   │   └── Experience.css
+│   │
+│   │
+│   ├── Projects
+│   │
+│   │   ├── Projects.jsx
+│   │   └── Projects.css
+│   │
+│   │
+│   └── Contact
+│       │
+│       ├── Contact.jsx
+│       └── Contact.css
+│
+│
+├── Dashboard
+│
+│   └── CMS
+│
+│       ├── CmsLayout.jsx
+│       │
+│       └── pages
+│
+│           ├── HeroPage.jsx
+│           ├── ProfilePage.jsx
+│           ├── AboutPage.jsx
+│           ├── ExperiencePage.jsx
+│           ├── ProjectsPage.jsx
+│           ├── TechnologiesPage.jsx
+│           ├── ContactPage.jsx
+│           └── FooterPage.jsx
+FASE 1
+Separar datos del código
+Crear nuevo portfolioData.js
+
+Debe contener:
+
+brand
+
+navbar
+
+hero
+
+profileCard
+
+about
+
+experience
+
+projects
+
+technologies
+
+contact
+
+footer
+Modelo final de datos
+Hero
+hero:{
+visible:true,
+
+title:"",
+description:"",
+
+available:true,
+
+focus:[]
+}
+ProfileCard
+
+Nuevo:
+
+profileCard:{
+
+visible:true,
+
+image:"",
+
+name:"",
+
+role:"",
+
+institution:"",
+
+career:"",
+
+stack:[]
+
+}
+About
+
+Nuevo:
+
+about:{
+
+visible:true,
+
+title:"",
+
+description:[],
+
+skills:[
+
+{
+id:1,
+icon:"",
+title:"",
+subtitle:"",
+description:"",
+tools:[],
+visible:true
+}
+
+]
+
+}
+Experience
+
+Nuevo:
+
+experience:{
+
+visible:true,
+
+items:[
+
+{
+id:1,
+
+year:"",
+
+title:"",
+
+company:"",
+
+description:"",
+
+icon:"",
+
+image:"",
+
+visible:true,
+
+order:1
+
+}
+
+]
+
+}
+Projects
+
+Modelo CMS:
+
+projects:[
+
+{
+id:1,
+
+title:"",
+
+description:"",
+
+images:[],
+
+technologies:[],
+
+github:"",
+
+url:"",
+
+featured:false,
+
+visible:true,
+
+order:1
+
+}
+
+]
+
+Incluye:
+
+✅ varias imágenes
+✅ tecnologías
+✅ destacado
+✅ orden
+✅ visible
+
+Contact
+
+Nuevo:
+
+contact:{
+
+visible:true,
+
+faqs:[
+
+{
+id:1,
+
+question:"",
+
+answer:"",
+
+visible:true
+
+}
+
+],
+
+
+links:[]
+
+}
+FASE 2
+Convertir componentes públicos
+
+Cada componente debe recibir datos.
+
+Antes
+
+Ejemplo:
+
+function About(){
+
+const skills=[]
+
+}
+Después
+function About({data}){
+
+}
+
+Cambios:
+
+Hero
+
+Antes:
+
+texto fijo
+
+Después:
+
+<Hero data={portfolioData.hero}/>
+ProfileHeroCard
+
+Antes:
+
+nombre fijo
+
+Después:
+
+<ProfileHeroCard
+data={portfolioData.profileCard}
+/>
+About
+
+Antes:
+
+skills dentro
+
+Después:
+
+<About
+data={portfolioData.about}
+/>
+Experience
+
+Ya iniciado:
+
+<Experience
+data={portfolioData.experience}
+/>
+Projects
+
+Ya iniciado:
+
+<Projects
+projects={portfolioData.projects}
+/>
+Contact
+
+Nuevo:
+
+<Contact
+data={portfolioData.contact}
+/>
+FASE 3
+Corregir App.jsx
+
+Debe quedar:
+
+App.jsx
+
+|
+|
+portfolioData
+
+|
+|
+├── Hero
+├── About
+├── Experience
+├── Projects
+├── Contact
+└── Footer
+
+Todo conectado desde un solo estado.
+
+FASE 4
+Crear CMS CRUD
+
+Cuando todo público funcione:
+
+Crear:
+
+CMS/pages/
+ProjectsPage.jsx
+
+Funciones:
+
+✅ Crear proyecto
+
+✅ Editar
+
+✅ Eliminar
+
+✅ Cambiar imágenes
+
+✅ Agregar tecnologías
+
+✅ Cambiar URL
+
+✅ Cambiar Github
+
+✅ Featured
+
+✅ Visible
+
+✅ Orden
+
+ExperiencePage.jsx
+
+Funciones:
+
+✅ Nueva experiencia
+
+✅ Editar
+
+✅ Eliminar
+
+✅ Icono SVG
+
+✅ Imagen
+
+✅ Visible
+
+✅ Orden
+
+AboutPage.jsx
+
+Funciones:
+
+✅ Editar descripción
+
+✅ Crear skills
+
+✅ Eliminar skills
+
+✅ Cambiar iconos
+
+HeroPage.jsx
+
+Funciones:
+
+✅ Cambiar título
+
+✅ Cambiar descripción
+
+✅ Cambiar enfoque
+
+ProfilePage.jsx
+
+Funciones:
+
+✅ Foto
+
+✅ Nombre
+
+✅ Carrera
+
+✅ Stack
+
+ContactPage.jsx
+
+Funciones:
+
+✅ FAQ CRUD
+
+✅ Redes
+
+✅ Links
+
+FASE 5
+Guardado permanente
+
+Actualmente:
+
+useState
+
+Se pierde con F5.
+
+Cambiar a:
+
+localStorage
+
+      ↓
+
+recarga navegador
+
+      ↓
+
+datos mantienen
+
+Después:
+
+Firebase
+Supabase
+API propia
+FASE 6
+Mejoras profesionales
+
+Agregar:
+
+Imágenes
+
+Opciones:
+
+subida desde PC
+URL externa
+
+Modelo:
+
+image:{
+type:"file",
+url:""
+}
+Iconos SVG
+
+Para:
+
+Experience
+
+Technologies
+
+Skills
+
+Modelo:
+
+icon:{
+type:"svg",
+value:"react.svg"
+}
+Orden drag & drop
+
+Usar:
+
+react-beautiful-dnd
+
+o
+
+dnd-kit
+Activar/desactivar secciones
+
+Cada bloque:
+
+visible:true
+
+Ejemplo:
+
+hero.visible=false
+
+oculta la sección.
+
+ORDEN EXACTO PARA CONTINUAR
+Próxima sesión:
+PASO 1
+
+Crear nuevo:
+
+portfolioData.js
+
+completo con:
+
+hero
+profileCard
+about
+experience
+projects
+contact
+footer
+PASO 2
+
+Modificar:
+
+Hero.jsx
+ProfileHeroCard.jsx
+
+para recibir datos.
+
+PASO 3
+
+Modificar:
+
+About.jsx
+
+para recibir skills desde CMS.
+
+PASO 4
+
+Revisar:
+
+App.jsx
+
+y dejar todas las conexiones correctas.
+
+PASO 5
+
+Después empezar CMS CRUD.
+
+Errores pendientes guardados
+Error:
+TechnologiesPage.jsx doesn't provide an export named default
+
+Solución pendiente:
+
+Revisar:
+
+TechnologiesPage.jsx
+
+Debe tener:
+
+export default TechnologiesPage;
+Error:
+browser is undefined
+contextmenuhlpr.js
+
+Probablemente extensión del navegador.
+
+No pertenece al proyecto React.
+
+Regla para continuar
+
+No crear más CMS hasta terminar:
+
+portfolioData
+        ↓
+componentes públicos
+        ↓
+App.jsx
+        ↓
+CMS
+
+Ese será el camino correcto para no rehacer código.
+
+Próxima tarea: FASE 1 — crear el nuevo portfolioData.js completo y limpio.

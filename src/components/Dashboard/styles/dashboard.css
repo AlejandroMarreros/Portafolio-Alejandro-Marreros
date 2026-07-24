@@ -1,0 +1,36 @@
+.dashboard-content {
+  width: 100%;
+  padding: 30px;
+  animation: fadeDashboard .3s ease;
+}
+
+.dashboard-page {
+  width: 100%;
+}
+
+.dashboard-title {
+  color: #00aaff;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #0055ff;
+}
+
+.dashboard-card {
+  background: rgba(0,0,0,.7);
+  border: 1px solid #0055ff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,85,255,.25);
+}
+
+@keyframes fadeDashboard {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

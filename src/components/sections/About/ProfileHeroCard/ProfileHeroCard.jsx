@@ -35,63 +35,57 @@ function ProfileHeroCard() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
-
         <img
           src={perfil}
           className="profile-card-image"
-          alt="Zeus Marruecos"
+          alt="Alejandro Marreros"
         />
 
         <div className="reflective-noise" />
         <div className="reflective-sheen" />
         <div className="hover-glare" />
-        <div className="reflective-border" />
 
         <div className="profile-card-content">
 
-         <div className="card-header">
+          {/* Bloque Superior */}
+          <div className="card-header">
+            <div className="logo-container">
+              <img
+                src={senatiLogo}
+                className="senati-logo"
+                alt="SENATI"
+              />
+            </div>
+            <span className="career-text">
+              Ingeniería de Desarrollo de Software
+            </span>
+          </div>
 
-  <div className="logo-container">
-    <img
-      src={senatiLogo}
-      className="senati-logo"
-      alt="SENATI"
-    />
-    <div className="logo-line"></div>
-  </div>
+          {/* Línea por debajo de los elementos superiores */}
+          <div className="divider-line top-line"></div>
 
-  <span>
-    Ingeniería de Desarrollo de Software
-  </span>
-
-</div>
-
+          {/* Bloque Central Centrado Absoluto */}
           <div className="card-body">
-
             <h2>
               Alejandro
               <br />
               Marreros
             </h2>
-
-            <p>
+            <p className="role-text">
               JUNIOR DEVELOPER
             </p>
-
           </div>
 
+          {/* Línea sobre el elemento de abajo */}
+          <div className="divider-line bottom-line"></div>
+
+          {/* Bloque Inferior */}
           <div className="card-footer">
-
-            <span>
-              React · Node · TS
-              <br />
-              <span>FULLSTACK-001</span>
-            </span>
-
-            <span>
-              ●
-            </span>
-
+            <div className="footer-info">
+              <span className="stack-text">React · Node · TS</span>
+              <span className="code-text">FULLSTACK-001</span>
+            </div>
+            <span className="status-dot">●</span>
           </div>
 
         </div>

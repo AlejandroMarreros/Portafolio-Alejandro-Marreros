@@ -1,0 +1,60 @@
+.cms-topbar {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  background: #050505;
+  border-bottom: 1px solid #0055ff;
+  box-shadow: 0 5px 20px rgba(0,85,255,.25);
+}
+
+.topbar-left h1 {
+  margin: 0;
+  color: #00aaff;
+  font-size: 1.8rem;
+  text-shadow: 0 0 12px #0055ff;
+}
+
+.topbar-left span {
+  color: #888;
+  font-size: .8rem;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.admin-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #00ff99;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00ff99;
+  box-shadow: 0 0 15px #00ff99;
+}
+
+.logout-button {
+  background: rgba(255,0,85,.1);
+  border: 1px solid #ff0055;
+  color: #ff0055;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.logout-button:hover {
+  background: #ff0055;
+  color: white;
+  box-shadow: 0 0 20px #ff0055;
+}

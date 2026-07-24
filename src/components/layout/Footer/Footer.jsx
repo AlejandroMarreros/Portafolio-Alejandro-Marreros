@@ -1,60 +1,147 @@
+import React from "react";
 import "./Footer.css";
+import logoCapibara from "../../../assets/logoNeonCapibara.svg";
 
-function Footer() {
-  const mensajeWhatsApp = "Hola Zeus, vi tu portafolio y quisiera contactarte";
-  const currentYear = new Date().getFullYear();
+const Footer = ({ data }) => {
+
+  // Evita errores si los datos aún no cargan
+  if (!data || !data.links || !Array.isArray(data.links)) {
+    return null;
+  }
+
+
+  // Buscar WhatsApp
+  const whatsappLink = data.links.find(
+    (link) => link.label.toLowerCase() === "whatsapp"
+  );
+
+
+  // Obtener número
+  const numeroPhone = whatsappLink
+    ? whatsappLink.url.split("/").pop()
+    : "51935976512";
+
+
+  // Mensaje WhatsApp
+  const mensajeWhatsApp = `¡Hola, Zeus! 👋
+
+Acabo de visitar tu portafolio y me gustó mucho tu trabajo.
+
+Me gustaría conversar contigo sobre un proyecto y conocer cómo podríamos trabajar juntos.
+
+Te cuento un poco sobre mi idea:
+...
+
+Quedo atento(a) a tu respuesta.
+
+¡Muchas gracias!`;
+
+
+  console.log("Footer data:", data);
+
 
   return (
     <footer className="footer">
+
       <div className="footer-content">
-        
+
+
+        {/* Información personal */}
         <div className="footer-brand">
-          <h3>Zeus Marreros</h3>
+
+          <h3>
+            {data.title}
+          </h3>
+
+
           <p className="footer-subtitle">
-            Full Stack Developer Junior | React | Node.js | PostgreSQL
+            {data.subtitle}
           </p>
+
         </div>
 
+
+
+        {/* Enlaces */}
         <div className="footer-links">
-          <a 
-            href="https://github.com/AlejandroMarreros"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
 
-          <a 
-            href="https://www.linkedin.com/in/alejandro-marrero-gonzález-4ba545391"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </a>
+          {data.links.map((link) => {
 
-          <a href="mailto:tu-correo@gmail.com">
-            Email
-          </a>
 
-          <a
-            href={`https://wa.me/51935976512?text=${encodeURIComponent(mensajeWhatsApp)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp
-          </a>
+            // WhatsApp personalizado
+            if (link.label.toLowerCase() === "whatsapp") {
+
+              return (
+
+                <a
+                  key={link.id}
+                  href={`https://wa.me/${numeroPhone}?text=${encodeURIComponent(
+                    mensajeWhatsApp
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label}
+                </a>
+
+              );
+
+            }
+
+
+
+            // Otros enlaces
+            return (
+
+              <a
+                key={link.id}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+
+            );
+
+          })}
+
         </div>
 
+
+
+        {/* Parte inferior */}
+        <div className="footer-bottom">
+
+
+          <p className="footer-branding">
+
+            © {new Date().getFullYear()} Alejandro Marreros (MARRUECOS) ||
+
+            <span className="capibara-brand">
+
+              CAPIBARA-CODEX
+
+              <img
+                src={logoCapibara}
+                alt="Capibara Codex"
+              />
+
+            </span>
+
+            . Todos los derechos reservados.
+
+          </p>
+
+        </div>
+
+
       </div>
 
-      <div className="footer-bottom">
-        <p>© {currentYear} Zeus Marreros. Todos los derechos reservados.</p>
-        <p className="footer-credits">
-          Optimizado para rendimiento y SEO | <span>React ⚛️</span>
-        </p>
-      </div>
+
     </footer>
   );
-}
+};
+
 
 export default Footer;

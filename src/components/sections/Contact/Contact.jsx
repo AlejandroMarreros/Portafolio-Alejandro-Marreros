@@ -1,5 +1,5 @@
-
 import NeonBorder from "../../ui/NeonBorder";
+import ScrollReveal from "../../ui/ScrollReveal";
 import "./Contact.css";
 
 function Contact(){
@@ -7,19 +7,23 @@ function Contact(){
 const faqs=[
 {
 question:"¿Qué tecnologías utilizo?",
-answer:"Frontend: React, JavaScript, HTML y CSS. Backend y desarrollo de APIs: Node.js y Express. Datos e infraestructura: PostgreSQL, SQL, Oracle SQL y herramientas de despliegue como Vercel."
+answer:"Desarrollo aplicaciones Full Stack utilizando React, JavaScript, TypeScript, HTML y CSS para interfaces modernas. En backend trabajo con Node.js, Express y APIs REST. También tengo conocimientos en bases de datos SQL como PostgreSQL y Oracle SQL, además de herramientas de control de versiones y despliegue."
 },
 {
 question:"¿Qué tipo de soluciones desarrollo?",
-answer:"Desarrollo aplicaciones web modernas, páginas corporativas, sistemas administrativos y soluciones digitales personalizadas. Entre mis proyectos destacan el ERP Acero Total y mi plataforma CMS Full Stack."
+answer:"Desarrollo aplicaciones web modernas, sistemas administrativos, plataformas CMS, páginas corporativas y soluciones digitales personalizadas. Trabajo creando interfaces reutilizables, integrando servicios backend y construyendo sistemas preparados para crecer."
+},
+{
+question:"¿Qué conocimientos tengo de arquitectura y despliegue?",
+answer:"Estoy desarrollando conocimientos en arquitectura de software mediante modelos como C4, organización de componentes, documentación técnica y despliegue de aplicaciones en entornos Linux utilizando herramientas como Git, SSH, servidores web y configuración básica de servicios."
 },
 {
 question:"¿Qué tipo de oportunidades busco?",
-answer:"Estoy disponible para oportunidades como Full Stack Developer Junior, prácticas profesionales y proyectos freelance donde pueda aportar mis habilidades y seguir creciendo."
+answer:"Busco oportunidades como Full Stack Developer Junior, prácticas profesionales o proyectos freelance donde pueda aportar mis conocimientos, aprender nuevas tecnologías y participar en el desarrollo de soluciones reales."
 },
 {
 question:"¿Cómo podemos empezar a trabajar?",
-answer:"Puedes enviarme un mensaje desde el botón de contacto para conversar sobre una oportunidad laboral, una colaboración o el desarrollo de una solución web."
+answer:"Puedes contactarme mediante los enlaces disponibles para conversar sobre una oportunidad laboral, colaboración o el desarrollo de una solución web personalizada."
 }
 ];
 
@@ -27,24 +31,30 @@ return(
 
 <section id="faq" className="contact">
 
+
+<ScrollReveal>
+
 <h2 className="contact-section-title">
 Preguntas frecuentes
 </h2>
 
+</ScrollReveal>
+
+
 <div className="contact-layout">
+
 
 <div className="faq">
 
-<h3 className="faq-title">
-
-</h3>
 
 <div className="faq-row">
 
 {
 faqs.map((faq,index)=>(
 
-<NeonBorder key={index}>
+<ScrollReveal key={index}>
+
+<NeonBorder>
 
 <div className="faq-item">
 
@@ -60,12 +70,18 @@ faqs.map((faq,index)=>(
 
 </NeonBorder>
 
+</ScrollReveal>
+
 ))
 }
 
 </div>
 
 </div>
+
+
+
+<ScrollReveal>
 
 <div id="contact-card" className="contact-container">
 
@@ -90,6 +106,7 @@ className="neon-button primary"
 Enviar Mensaje
 </a>
 
+
 <div className="contact-links">
 
 <a 
@@ -99,12 +116,14 @@ className="neon-button"
 GitHub
 </a>
 
+
 <a 
 href="#"
 className="neon-button"
 >
 LinkedIn
 </a>
+
 
 <a 
 href="#"
@@ -113,13 +132,18 @@ className="neon-button"
 WhatsApp
 </a>
 
+
 </div>
+
 
 </div>
 
 </NeonBorder>
 
 </div>
+
+</ScrollReveal>
+
 
 </div>
 

@@ -1,0 +1,429 @@
+me diste todo lo que avanzamos para la proxima seccion y la arqitectura que armasmos para que no te pierdas? 
+
+Sí. Te dejo un resumen técnico de lo que construimos hasta ahora para que la próxima sección continúe desde este punto sin perder la arquitectura.
+
+Proyecto: CAPIBARA CODEX Portfolio + CMS
+Objetivo actual
+
+Convertir el portafolio estático en un sistema administrable:
+
+Página pública
+        |
+        |
+        ↓
+      Login
+        |
+        |
+        ↓
+      CMS Admin
+        |
+        |
+        ↓
+Modificar contenido del portafolio
+Arquitectura actual
+src
+│
+├── App.jsx
+│
+├── main.jsx
+│
+├── routes
+│   └── AppRoutes.jsx
+│
+├── data
+│   ├── portfolioData.js
+│   ├── heroData.js
+│   ├── projectsData.js
+│   └── demás datos
+│
+├── components
+│
+│
+├── layout
+│   ├── Navbar
+│   └── Footer
+│
+│
+├── sections
+│   ├── Hero
+│   ├── About
+│   ├── Experience
+│   ├── Projects
+│   └── Contact
+│
+│
+└── Dashboard
+    │
+    ├── CMS
+    │   │
+    │   ├── CmsLayout.jsx
+    │   ├── Sidebar.jsx
+    │   ├── Topbar.jsx
+    │   ├── Dashboard.jsx
+    │   │
+    │   └── pages
+    │       ├── HeroPage
+    │       ├── ProjectsPage
+    │       ├── AboutPage
+    │       ├── NavbarPage
+    │       └── demás secciones
+Router actual
+
+Usamos:
+
+react-router-dom
+
+Rutas:
+
+/
+Página pública
+
+
+/login
+Pantalla login
+
+
+/admin
+Panel CMS
+
+
+/admin/hero
+Editor Hero
+
+
+/admin/projects
+Editor proyectos
+Flujo del login
+
+Antes:
+
+Botón CMS
+ |
+ |
+estado mostrarLogin
+ |
+ |
+Login dentro de la página pública
+
+Ahora:
+
+Botón CMS
+ |
+ |
+navigate("/login")
+ |
+ |
+Página Login independiente
+ |
+ |
+setIsAdmin(true)
+ |
+ |
+/admin
+App.jsx actual
+
+Responsabilidad:
+
+Manejar estado global
+Cargar datos iniciales
+Pasar información al Router
+
+Tiene:
+
+const [portfolioData,setPortfolioData]=useState(
+initialPortfolioState
+);
+
+
+const [isAdminMode,setIsAdminMode]=useState(false);
+
+Pasa:
+
+<AppRoutes
+portfolioData={portfolioData}
+setPortfolioData={setPortfolioData}
+isAdmin={isAdminMode}
+setIsAdmin={setIsAdminMode}
+/>
+CmsLayout.jsx
+
+Ahora funciona como Layout padre:
+
+<CmsLayout>
+
+    Sidebar
+
+    Topbar
+
+    <Outlet/>
+
+</CmsLayout>
+
+Ya NO usa:
+
+Dashboard
+activePage
+setActivePage
+
+porque Router controla las páginas.
+
+Actualmente:
+
+<Outlet
+context={{
+portfolioData,
+setPortfolioData
+}}
+/>
+Sidebar nuevo
+
+Antes:
+
+click
+ |
+setActivePage("hero")
+ |
+Dashboard cambia componente
+
+Ahora:
+
+click Hero
+
+↓
+
+navigate("/admin/hero")
+
+↓
+
+Router carga HeroPage
+
+Usa:
+
+useNavigate()
+useLocation()
+Topbar
+
+Ahora:
+
+Cerrar sesión:
+
+/admin
+
+↓
+
+setIsAdmin(false)
+
+↓
+
+navigate("/")
+Hero CMS
+
+Ya migrado a Router.
+
+Antes:
+
+const HeroPage=({
+portfolioData,
+setPortfolioData
+})
+
+Ahora:
+
+const HeroPage=()=>{
+
+const {
+portfolioData,
+setPortfolioData
+}=useOutletContext();
+
+}
+
+Porque viene desde:
+
+CmsLayout
+
+↓
+
+Outlet context
+
+↓
+
+HeroPage
+HeroData actual
+
+Ejemplo:
+
+export const heroData={
+
+visible:true,
+
+badge:{
+text:"Disponible para trabajar",
+active:true
+},
+
+title:"Desarrollo soluciones web modernas y escalables",
+
+description:"Full Stack Developer Junior especializado en aplicaciones web modernas.",
+
+
+buttons:[
+
+{
+id:1,
+text:"Ver Proyectos",
+url:"#projects"
+}
+
+],
+
+
+focusTitle:"Mi Enfoque de Desarrollo:",
+
+
+focusTags:[
+
+{
+id:1,
+type:"emoji",
+icon:"⚡",
+text:"Rendimiento Óptimo"
+},
+
+{
+id:2,
+type:"emoji",
+icon:"🛡️",
+text:"Código Limpio y Seguro"
+}
+
+]
+
+};
+Funcionalidades Hero CMS terminadas
+
+✅ Mostrar/Ocultar Hero
+
+✅ Editar Badge
+
+✅ Editar título
+
+✅ Editar descripción
+
+✅ Crear botones
+
+✅ Editar botones
+
+✅ Eliminar botones
+
+✅ Crear Focus Tags
+
+✅ Editar texto
+
+✅ Cambiar tipo de icono:
+
+😀 Emoji
+
+📂 SVG
+
+🌐 URL
+
+✅ Preview del Hero
+
+Librerías instaladas
+npm install lucide-react framer-motion react-router-dom
+
+Uso:
+
+lucide-react
+
+Iconos:
+
+Plus
+Trash2
+framer-motion
+
+Animaciones:
+
+motion.button
+react-router-dom
+
+Sistema de páginas:
+
+Routes
+Route
+Outlet
+navigate
+Lo que falta después
+
+Orden recomendado:
+
+1. Ruta protegida
+
+Evitar:
+
+usuario escribe /admin
+y entra sin login
+
+Crear:
+
+ProtectedRoute
+2. Mantener sesión
+
+Agregar:
+
+localStorage
+
+para que no pierda login al refrescar.
+
+3. Guardar contenido
+
+Actualmente:
+
+CMS
+ |
+Estado React
+ |
+Se pierde al cerrar
+
+Después:
+
+CMS
+ |
+localStorage
+o
+Backend/API
+ |
+Base de datos
+4. Completar páginas CMS
+
+Agregar rutas:
+
+/admin/about
+/admin/navbar
+/admin/experience
+/admin/footer
+/admin/settings
+/admin/technologies
+/admin/identity
+5. Subida real de imágenes
+
+Actualmente:
+
+SVG
+ |
+base64
+ |
+estado
+
+Después:
+
+Upload
+ |
+Storage
+ |
+URL
+ |
+Base de datos
+
+Este es el punto exacto donde dejamos el proyecto. La próxima vez continuamos desde proteger /admin y terminar el sistema de autenticación del CMS.

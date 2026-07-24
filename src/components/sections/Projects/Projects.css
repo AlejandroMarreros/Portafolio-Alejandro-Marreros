@@ -1,0 +1,550 @@
+.projects{
+position:relative;
+padding:120px 40px;
+background:#050505;
+color:white;
+}
+
+.projects-title{
+text-align:center;
+font-size:42px;
+color:#00eaff;
+margin-bottom:25px;
+text-shadow:0 0 15px #008cff;
+}
+
+.projects-description{
+max-width:750px;
+margin:15px auto 80px;
+text-align:center;
+color:#9ca3af;
+font-size:1rem;
+line-height:1.7;
+}
+
+.projects-grid{
+max-width:1300px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:35px;
+align-items:stretch;
+}
+
+.project-card{
+height:100%;
+min-height:720px;
+background:#080b12;
+border-radius:20px;
+overflow:hidden;
+padding:25px;
+display:flex;
+flex-direction:column;
+}
+
+.project-gallery{
+width:100%;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+border-radius:15px;
+overflow:visible;
+}
+
+.project-gallery img{
+width:100%;
+height:130px;
+object-fit:contain;
+background:#000;
+border-radius:12px;
+transition:.3s ease;
+border:1px solid rgba(0,234,255,.3);
+cursor:pointer;
+}
+
+.project-gallery img:first-child{
+grid-column:span 2;
+height:220px;
+}
+
+.project-gallery img:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(0,234,255,.5);
+}
+
+.project-content{
+display:flex;
+flex-direction:column;
+height:100%;
+}
+
+.project-content h3{
+color:#00eaff;
+font-size:25px;
+margin-top:25px;
+margin-bottom:5px;
+}
+
+.project-category{
+display:block;
+color:#60a5fa;
+font-size:14px;
+margin-bottom:15px;
+font-weight:600;
+}
+
+.project-content>p{
+color:#ccc;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+.project-case{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:10px;
+}
+
+.case-item{
+background:#0d111c;
+border-left:3px solid #00eaff;
+padding:12px 15px;
+border-radius:10px;
+}
+
+.case-item h4{
+color:#00eaff;
+font-size:14px;
+margin:0 0 8px;
+text-transform:uppercase;
+letter-spacing:.05em;
+}
+
+.case-item p{
+color:#b8c0cc;
+font-size:14px;
+line-height:1.6;
+margin:0;
+}
+
+.project-technologies{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:25px;
+}
+
+.technology-item{
+display:flex;
+align-items:center;
+gap:8px;
+background:#111827;
+padding:8px 12px;
+border-radius:10px;
+border:1px solid rgba(0,234,255,.5);
+color:#60a5fa;
+font-size:14px;
+}
+
+.technology-item img{
+width:24px;
+height:24px;
+object-fit:contain;
+}
+
+.project-buttons{
+margin-top:auto;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+padding-top:30px;
+}
+
+.neon-button{
+flex:1;
+text-align:center;
+min-width:120px;
+}
+
+.image-modal{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+background:rgba(0,0,0,.95);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+padding:20px;
+}
+
+.image-modal img{
+max-width:90%;
+max-height:90%;
+object-fit:contain;
+border-radius:15px;
+border:1px solid rgba(0,234,255,.5);
+box-shadow:0 0 40px rgba(0,234,255,.5);
+}
+
+.close-modal,
+.prev-modal,
+.next-modal{
+position:absolute;
+background:transparent;
+color:white;
+border:2px solid #00eaff;
+font-size:35px;
+font-weight:bold;
+cursor:pointer;
+border-radius:50%;
+width:55px;
+height:55px;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:.3s ease;
+}
+
+.close-modal:hover,
+.prev-modal:hover,
+.next-modal:hover{
+color:#00eaff;
+border-color:white;
+}
+
+.close-modal{
+top:25px;
+right:35px;
+}
+
+.prev-modal{
+left:40px;
+}
+
+.next-modal{
+right:40px;
+}
+
+@media(max-width:1200px){
+
+.projects-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:700px){
+
+.projects{
+padding:80px 20px;
+}
+
+.projects-title{
+font-size:32px;
+}
+
+.projects-description{
+margin-bottom:50px;
+}
+
+.projects-grid{
+grid-template-columns:1fr;
+}
+
+.project-card{
+min-height:auto;
+}
+
+.project-gallery{
+grid-template-columns:1fr;
+}
+
+.project-gallery img{
+height:220px;
+}
+
+.project-gallery img:first-child{
+grid-column:auto;
+height:260px;
+}
+
+.project-buttons{
+flex-direction:column;
+}
+
+.project-buttons .neon-button{
+width:100%;
+}
+
+.prev-modal{
+left:15px;
+}
+
+.next-modal{
+right:15px;
+}
+
+.close-modal{
+top:25px;
+right:35px;
+}
+
+.image-modal img{
+max-width:85%;
+max-height:80%;
+}
+
+.close-modal,
+.prev-modal,
+.next-modal{
+width:45px;
+height:45px;
+font-size:28px;
+}
+
+}
+/* ============================= */
+/* EFECTO TARJETAS DE PROYECTOS */
+/* ============================= */
+
+
+.project-card{
+
+transition:
+transform .35s ease,
+box-shadow .35s ease,
+border-color .35s ease;
+
+border:1px solid rgba(0,234,255,.08);
+
+animation:
+projectAppear .8s ease both;
+
+}
+
+
+.project-card:hover{
+
+transform:
+translateY(-12px);
+
+box-shadow:
+
+0 20px 45px rgba(0,234,255,.15),
+
+0 0 20px rgba(0,234,255,.08);
+
+border-color:
+rgba(0,234,255,.45);
+
+}
+
+
+
+/* Entrada cuando carga */
+
+@keyframes projectAppear{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(40px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0);
+
+}
+
+}
+
+
+
+/* ============================= */
+/* INFORMACION DEL CASO */
+/* ============================= */
+
+
+.project-case{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+margin-top:25px;
+
+}
+
+
+
+.case-item{
+
+background:
+
+linear-gradient(
+145deg,
+#0b101c,
+#080b12
+);
+
+
+border-left:
+
+3px solid #00eaff;
+
+
+padding:
+
+15px;
+
+
+border-radius:
+
+12px;
+
+
+transition:.3s ease;
+
+
+}
+
+
+
+.case-item:hover{
+
+
+transform:
+
+translateX(6px);
+
+
+background:
+
+#101827;
+
+
+}
+
+
+
+
+.case-item h4{
+
+
+color:#00eaff;
+
+
+font-size:14px;
+
+
+letter-spacing:.08em;
+
+
+margin-bottom:8px;
+
+
+text-transform:uppercase;
+
+
+}
+
+
+
+.case-item p{
+
+
+color:#b9c2d0;
+
+
+font-size:14px;
+
+
+line-height:1.7;
+
+
+margin:0;
+
+
+}
+
+
+
+/* ============================= */
+/* CATEGORIA */
+/* ============================= */
+
+
+.project-category{
+
+
+display:inline-block;
+
+
+padding:
+
+6px 12px;
+
+
+background:
+
+rgba(0,234,255,.08);
+
+
+border:
+
+1px solid rgba(0,234,255,.25);
+
+
+border-radius:20px;
+
+
+color:#00eaff;
+
+
+width:max-content;
+
+
+}
+
+
+
+/* ============================= */
+/* TOUCH MOBILE */
+/* ============================= */
+
+
+@media(max-width:700px){
+
+
+.project-card:active{
+
+
+transform:
+
+scale(.98);
+
+
+box-shadow:
+
+0 10px 30px rgba(0,234,255,.15);
+
+
+}
+
+
+
+}

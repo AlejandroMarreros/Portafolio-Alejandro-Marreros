@@ -1,1 +1,2 @@
-export {defaul} from "./AboutPage"
+export { default as AboutPage } from "./AboutPage";
+export { default } from "./AboutPage";

@@ -1,142 +1,295 @@
 .login-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(1, 4, 10, 0.92); /* Fondo oscuro profundo */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  backdrop-filter: blur(6px);
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  background: rgba(0, 0, 0, .25);
+  font-family: "Inter", sans-serif;
 }
 
-.login-card {
-  width: 400px; /* Un poco más ancho para albergar el logo gigante */
-  background: #010610; 
-  border: 1px solid #0055ff; /* Azul eléctrico */
-  box-shadow: 0 0 35px rgba(0, 85, 255, 0.5); /* Resplandor azul eléctrico */
-  padding: 50px 35px 35px 35px;
-  border-radius: 20px;
-  color: #ffffff;
+.login-overlay .login-card {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+
+  /* NEGRO AL 40 POR CIENTO */
+  background: rgba(0, 0, 0, .40);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border: 1px solid rgba(0, 234, 255, .65);
+  border-radius: 22px;
+  box-shadow: 0 0 30px rgba(0, 85, 255, .35);
+  padding: 26px;
+  color: white;
   text-align: center;
+  outline: none;
+  animation: capibaraLoginEnter .3s ease-out;
+}
+
+@keyframes capibaraLoginEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-overlay .cerrar-x-izq {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #00eaff;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.login-overlay .login-electric-logo {
+  width: 100%;
+  height: clamp(130px, 24vh, 200px);
+  pointer-events: none;
+}
+
+.login-overlay .login-brand-title {
+  margin: 4px 0 0;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(17px, 4vw, 24px);
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 0 12px #0055ff;
+}
+
+.login-overlay .login-subtitle {
+  color: #b4c5db;
+  font-size: 13px;
+  margin: 12px 0 20px;
+}
+
+.login-overlay form {
+  display: grid;
+  gap: 14px;
+}
+
+.login-overlay input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #0055ff;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .65);
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.login-overlay input:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 12px rgba(0, 234, 255, .35);
+}
+
+.login-overlay .login-password-field {
   position: relative;
 }
 
-/* LA X EN EL LADO IZQUIERDO CON NEÓN AZUL ELÉCTRICO GIGANTE */
-.cerrar-x-izq {
+.login-password-field input {
+  padding-right: 52px;
+}
+
+.login-password-toggle {
   position: absolute;
-  top: 10px;
-  left: 25px;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #00eaff;
   background: transparent;
-  border: none;
-  color: #0055ff; /* Azul Eléctrico */
-  font-size: 45px; /* Más grande y notable */
-  font-weight: bold;
   cursor: pointer;
-  line-height: 1;
-  transition: all 0.25s ease;
-  text-shadow: 0 0 10px #0055ff, 0 0 20px #0055ff, 0 0 30px #0055ff; /* Efecto neón puro */
 }
 
-.cerrar-x-izq:hover {
-  color: #ffffff; /* Blanco al pasar el cursor */
-  text-shadow: 0 0 15px #0055ff, 0 0 30px #0055ff, 0 0 50px #0055ff;
-  transform: scale(1.15);
-}
-
-/* CONTENEDOR DE LA MARCA */
-.login-brand-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: 10px;
-  margin-bottom: 5px;
-}
-
-/* IMAGEN DEL CAPIBARA MUCHO MÁS GRANDE */
-.login-logo-svg-huge {
-  height: 170px; /* Subido de 130px a 170px para que se vea gigante */
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 0 20px rgba(0, 85, 255, 0.85)); /* Resplandor neón potente */
-  transition: transform 0.3s ease;
-}
-
-.login-logo-svg-huge:hover {
-  transform: scale(1.05);
-}
-
-/* TEXTO CAPIBARA-CODEX JUSTO DEBAJO */
-.login-brand-title {
-  color: #ffffff; /* Blanco */
-  font-size: 26px;
-  font-family: 'Courier New', Courier, monospace;
-  font-weight: bold;
-  letter-spacing: 4px;
-  margin: 20px 0 0 0; /* Espaciado con la foto */
-  text-shadow: 0 0 10px rgba(0, 85, 255, 0.6);
-}
-
-.login-subtitle {
-  color: #526484;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-top: 8px;
-  margin-bottom: 30px;
-}
-
-/* FORMULARIO */
-.login-card input {
-  width: 100%;
-  padding: 14px;
-  margin: 12px 0;
-  background: #030d1e;
-  border: 1px solid #0055ff; /* Azul Eléctrico */
-  color: #ffffff; /* Blanco */
+.login-overlay .btn-ingresar {
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #00eaff;
   border-radius: 10px;
-  outline: none;
-  box-sizing: border-box;
-  font-family: monospace;
-  transition: all 0.2s ease;
-}
-
-.login-card input:focus {
-  border-color: #ffffff; /* Blanco al escribir */
-  box-shadow: 0 0 15px rgba(0, 85, 255, 0.7);
-  background: #04142e;
-}
-
-/* BOTÓN INGRESAR BLANCO */
-.btn-ingresar {
-  width: 100%;
-  padding: 14px;
-  margin-top: 25px;
-  background: #ffffff; /* Blanco */
-  color: #010610;
-  border: 1px solid #ffffff;
-  border-radius: 10px;
+  background: rgba(0, 85, 255, .18);
+  color: #00eaff;
+  font: inherit;
+  font-weight: 700;
   cursor: pointer;
-  font-weight: bold;
-  font-size: 1rem;
-  letter-spacing: 2px;
-  transition: all 0.2s ease;
+  transition: background .2s, box-shadow .2s;
 }
 
-.btn-ingresar:hover {
-  background: #0055ff; /* Cambia a azul eléctrico al hover */
-  color: #ffffff; /* Letras blancas */
-  border-color: #0055ff;
-  box-shadow: 0 0 25px rgba(0, 85, 255, 0.8);
+.login-overlay .btn-ingresar:hover {
+  background: rgba(0, 85, 255, .38);
+  box-shadow: 0 0 18px rgba(0, 85, 255, .5);
 }
 
-.error-login-msg {
-  color: #ff0055;
-  background: rgba(255, 0, 85, 0.1);
-  border: 1px solid #ff0055;
+.login-overlay .btn-link {
   padding: 10px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: bold;
-  margin: 10px 0;
+  min-height: 44px;
+  color: #8cc8ff;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
 }
+
+.login-overlay .error-login-msg,
+.login-overlay .info-login-msg {
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.login-overlay .error-login-msg {
+  background: rgba(255, 0, 85, .12);
+  border: 1px solid #ff0055;
+  color: #ff9fba;
+}
+
+.login-overlay .info-login-msg {
+  background: rgba(0, 234, 255, .08);
+  border: 1px solid #00eaff;
+  color: #a5f3fc;
+}
+
+.login-overlay button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.login-overlay button:focus-visible {
+  outline: 2px solid #00eaff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .login-overlay {
+    padding: 10px;
+  }
+
+  .login-overlay .login-card {
+    padding: 18px;
+    max-height: calc(100dvh - 20px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-overlay .login-card {
+    animation: none;
+  }
+}
+
+
+/* CAPIBARA MOBILE FX */
+
+@keyframes loginMobileEnergy {
+
+  0%, 100% {
+    opacity: .8;
+    transform: scale(.97);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .login-overlay .login-card {
+    background: rgba(0, 0, 0, .40);
+    border: 1px solid rgba(0, 234, 255, .75);
+    box-shadow: 0 0 24px rgba(0, 85, 255, .45);
+  }
+
+  .login-overlay .login-electric-logo img {
+    animation: loginMobileEnergy
+      5s ease-in-out infinite;
+  }
+
+  .login-overlay .login-brand-title {
+    color: #00eaff;
+    text-shadow: 0 0 12px #0055ff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .login-overlay .login-electric-logo img {
+    animation: none;
+  }
+}
+
+
+/* CAPIBARA RESPONSIVE V4 */
+
+.login-overlay,
+.login-overlay * {
+  box-sizing: border-box;
+}
+
+.login-overlay {
+  max-width: 100%;
+}
+
+.login-overlay .login-card {
+  background: rgba(0, 0, 0, .40);
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+
+  .login-overlay {
+    padding: 12px;
+  }
+
+  .login-overlay .login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px 16px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .login-overlay .login-electric-logo {
+    height: clamp(100px, 19svh, 160px);
+  }
+
+  .login-overlay input {
+    font-size: 16px;
+  }
+}
+
+/* CAPIBARA 36 */
+.login-overlay .login-card { background: rgba(0, 0, 0, .36); }

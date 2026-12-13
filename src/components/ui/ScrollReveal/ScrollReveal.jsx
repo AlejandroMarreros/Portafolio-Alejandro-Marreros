@@ -1,71 +1,13 @@
 import { useEffect, useRef } from "react";
 import "./ScrollReveal.css";
-
-function ScrollReveal({children, className=""}){
-
-const ref = useRef(null);
-
-useEffect(()=>{
-
-const element = ref.current;
-
-const observer = new IntersectionObserver(
-(entries)=>{
-
-entries.forEach(entry=>{
-
-console.log("visible:", entry.isIntersecting);
-
-if(entry.isIntersecting){
-
-entry.target.classList.add("active");
-
-}else{
-
-entry.target.classList.remove("active");
-
+export default function ScrollReveal({children,className=""}) {
+ const ref=useRef(null);
+ useEffect(()=>{
+  const el=ref.current;
+  if(!el)return;
+  if(!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add("active");return;}
+  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add("active");observer.unobserve(entry.target);}}},{threshold:0,rootMargin:"0px 0px 40px 0px"});
+  observer.observe(el);return ()=>observer.disconnect();
+ },[]);
+ return <div ref={ref} className={`scroll-reveal ${className}`}>{children}</div>;
 }
-
-});
-
-},
-{
-threshold:0.15,
-rootMargin:"0px 0px -100px 0px"
-}
-);
-
-
-if(element){
-observer.observe(element);
-}
-
-
-return ()=>{
-
-if(element){
-observer.disconnect();
-}
-
-};
-
-
-},[]);
-
-
-return (
-
-<div
-ref={ref}
-className={`scroll-reveal ${className}`}
->
-
-{children}
-
-</div>
-
-);
-
-}
-
-export default ScrollReveal;

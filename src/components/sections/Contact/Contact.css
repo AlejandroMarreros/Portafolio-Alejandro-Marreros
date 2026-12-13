@@ -304,3 +304,93 @@ gap:15px;
 
 
 }
+
+.faq-login-wrap {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.faq-login-btn {
+  background: transparent;
+  border: 1px solid #0055ff;
+  color: #0055ff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+
+.faq-login-btn:hover {
+  background: #0055ff;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(0, 85, 255, 0.6);
+}
+
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-bg-logo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.contact-bg-logo > * {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.contact-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .contact-bg-logo {
+    opacity: 0.15;
+  }
+}
+
+/* FONDO: logo capibara */
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-bg-logo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.contact-bg-logo > * {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.contact-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .contact-bg-logo {
+    opacity: 0.15;
+  }
+}

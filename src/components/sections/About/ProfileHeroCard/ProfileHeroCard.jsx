@@ -1,9 +1,10 @@
+import { displayText } from "../../../../utils/displayText";
 import perfil from "../../../../assets/images/perfil.jpeg";
 import ElectricBorder from "../../../ui/ElectricBorder";
 import "./ProfileHeroCard.css";
 import senatiLogo from "../../../../assets/images/senati_logo-removebg-preview.png";
 
-function ProfileHeroCard() {
+function ProfileHeroCard({ data = {} }) {
 
   const handleMouseMove = (e) => {
     const card = e.currentTarget;
@@ -36,9 +37,9 @@ function ProfileHeroCard() {
         onMouseLeave={handleMouseLeave}
       >
         <img
-          src={perfil}
+          src={data.image || perfil}
           className="profile-card-image"
-          alt="Alejandro Marreros"
+          alt={data.name || "Alejandro Marreros"}
         />
 
         <div className="reflective-noise" />
@@ -51,13 +52,13 @@ function ProfileHeroCard() {
           <div className="card-header">
             <div className="logo-container">
               <img
-                src={senatiLogo}
+                src={data.logo || data.institutionLogo || senatiLogo}
                 className="senati-logo"
                 alt="SENATI"
               />
             </div>
             <span className="career-text">
-              Ingeniería de Desarrollo de Software
+              {data.career || "Ingeniería de Desarrollo de Software"}
             </span>
           </div>
 
@@ -67,12 +68,10 @@ function ProfileHeroCard() {
           {/* Bloque Central Centrado Absoluto */}
           <div className="card-body">
             <h2>
-              Alejandro
-              <br />
-              Marreros
+              {data.name || "Alejandro Marreros"}
             </h2>
             <p className="role-text">
-              JUNIOR DEVELOPER
+              {data.role || "JUNIOR DEVELOPER"}
             </p>
           </div>
 
@@ -82,8 +81,8 @@ function ProfileHeroCard() {
           {/* Bloque Inferior */}
           <div className="card-footer">
             <div className="footer-info">
-              <span className="stack-text">React · Node · TS</span>
-              <span className="code-text">FULLSTACK-001</span>
+              <span className="stack-text">{displayText(data.stack, "React · Node · TS")}</span>
+              <span className="code-text">{displayText(data.code, "FULLSTACK-001")}</span>
             </div>
             <span className="status-dot">●</span>
           </div>

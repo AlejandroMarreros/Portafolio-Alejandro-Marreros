@@ -1,43 +1,12 @@
-import {useEffect,useState} from "react";
+
 import "./Experience.css";
 import NeonBorder from "../../ui/NeonBorder";
-import Lightning from "../../ui/Lightning";
+
 import ScrollReveal from "../../ui/ScrollReveal";
 
 function Experience({data}){
 
-const [isMobile,setIsMobile]=useState(false);
 
-
-useEffect(()=>{
-
-const checkMobile=()=>{
-
-setIsMobile(window.innerWidth<=700);
-
-};
-
-
-checkMobile();
-
-
-window.addEventListener(
-"resize",
-checkMobile
-);
-
-
-return()=>{
-
-window.removeEventListener(
-"resize",
-checkMobile
-);
-
-};
-
-
-},[]);
 
 
 
@@ -51,26 +20,14 @@ return(
 <section id="experience" className="experience">
 
 
-{
-!isMobile && (
 
-<Lightning
-hue={220}
-xOffset={0}
-speed={0.35}
-intensity={0.3}
-size={0.7}
-/>
-
-)
-}
 
 
 
 <ScrollReveal>
 
 <h2>
-Formación, Experiencia & Certificaciones
+{data.title || "Formación, Experiencia & Certificaciones"}
 </h2>
 
 </ScrollReveal>
@@ -81,7 +38,7 @@ Formación, Experiencia & Certificaciones
 
 
 {
-data.items.map((item,index)=>(
+data.items.filter(item => item.visible !== false).map((item,index)=>(
 
 
 <ScrollReveal key={index}>
@@ -118,6 +75,7 @@ data.items.map((item,index)=>(
 <p>
 {item.description}
 </p>
+{item.image && <img src={item.image} alt={item.title} loading="lazy" style={{maxWidth:"100%",borderRadius:12}} />}
 
 
 </div>

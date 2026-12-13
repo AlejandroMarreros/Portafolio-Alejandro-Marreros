@@ -1,3 +1,4 @@
+import { displayText } from "../../../utils/displayText";
 import ProfileHeroCard from "./ProfileHeroCard";
 import CenterFlow from "../../ui/CenterFlow";
 import NeonBorder from "../../ui/NeonBorder";
@@ -54,7 +55,7 @@ data.paragraphs?.map((text,index)=>(
 
 <ScrollReveal delay={150}>
 
-<ProfileHeroCard data={data.profileCard}/>
+{data.profileCard?.visible !== false && <ProfileHeroCard data={data.profileCard}/>}
 
 </ScrollReveal>
 
@@ -139,7 +140,7 @@ key={index}
 </span>
 
 <span className="feature-text">
-{feature}
+{displayText(feature)}
 </span>
 
 </div>
@@ -175,14 +176,14 @@ tool.icon &&
 
 <img
 src={tool.icon}
-alt={tool.name}
+alt={displayText(tool)}
 />
 
 }
 
 
 <span>
-{tool.name}
+{displayText(tool)}
 </span>
 
 

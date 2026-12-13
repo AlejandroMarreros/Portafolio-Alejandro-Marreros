@@ -1,55 +1,798 @@
+/* CAPIBARA-CODEX: estructura responsive */
+
 .cms-layout {
-  display: flex;
+  --cms-cyan: #00eaff;
+  --cms-blue: #0055ff;
+  --cms-sidebar-width: 250px;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--cms-sidebar-width) minmax(0, 1fr);
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
-  background: #050505;
-  color: #ffffff;
-  font-family: "Courier New", monospace;
+  background: #030509;
+  color: #fff;
+  font-family: "Inter", sans-serif;
 }
 
+/* Fondo eléctrico permanente */
+
+.cms-background {
+  position: fixed;
+  inset: 0 0 0 var(--cms-sidebar-width);
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 55, 140, .16),
+    transparent 70%
+  );
+}
+
+.cms-background img {
+  display: block;
+  width: min(75%, 950px);
+  max-height: 80vh;
+  object-fit: contain;
+  opacity: .19;
+
+  filter: drop-shadow(0 0 18px #0055ff);
+
+  animation: capibaraAmbient 7s ease-in-out infinite;
+}
+
+@keyframes capibaraAmbient {
+  0%, 100% {
+    opacity: .16;
+  }
+
+  50% {
+    opacity: .25;
+  }
+}
 
 .cms-main {
-  flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
+  width: 100%;
 }
 
-
-.dashboard-content {
+.cms-content {
   flex: 1;
-  padding: 30px;
-  overflow-y: auto;
-  background:
-    radial-gradient(
-      circle at top,
-      rgba(0,85,255,0.15),
-      transparent 40%
-    ),
-    #050505;
+  min-width: 0;
+  width: 100%;
+  padding: clamp(12px, 2.5vw, 32px);
+}
+
+.cms-layout .dashboard-content {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+.cms-layout .dashboard-page {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cms-layout .dashboard-card {
+  background: rgba(4, 10, 19, .82);
+  border: 1px solid rgba(0, 85, 255, .5);
+  border-radius: 14px;
+}
+
+.cms-layout img {
+  max-width: 100%;
+}
+
+.cms-layout .form-actions {
+  flex-wrap: wrap;
+}
+
+.cms-layout input,
+.cms-layout textarea,
+.cms-layout select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cms-menu-overlay {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cms-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cms-background {
+    inset: 0;
+  }
+
+  .cms-menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border: 0;
+    z-index: 1090;
+    background: rgba(0, 0, 0, .7);
+  }
+
+  .cms-background img {
+    width: 85%;
+    opacity: .15;
+    animation: none;
+    filter: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cms-content {
+    padding: 12px;
+  }
+
+  .cms-layout .dashboard-card {
+    padding: 14px;
+  }
+
+  .cms-layout .form-actions > button {
+    flex: 1 1 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cms-background img {
+    animation: none;
+  }
 }
 
 
-/* ========================= */
-/* VERSION MOVIL */
-/* ========================= */
+/* CAPIBARA ELECTRIC BACKGROUND */
 
-@media(max-width:768px){
+.cms-layout .cms-electric-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  pointer-events: none;
+  opacity: .65;
+}
+
+.cms-layout .cms-electric-stage canvas {
+  pointer-events: none;
+  display: block;
+  max-width: 100%;
+}
+
+.cms-layout .cms-electric-stage img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  opacity: .30;
+  padding: 8%;
+  animation: none;
+  filter: none;
+}
+
+@media (max-width: 768px) {
+  .cms-layout .cms-electric-stage {
+    opacity: .55;
+  }
+}
+
+
+/* CAPIBARA DASHBOARD VISUAL V2 */
+
+.cms-layout {
+  background: #000;
+  isolation: isolate;
+}
+
+/* Fondo permanente del capibara */
+
+.cms-layout .cms-background {
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 65, 180, .18),
+    #000 85%
+  );
+}
+
+/* Respaldo visual independiente de WebGL */
+
+.cms-layout .cms-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    url("../../../assets/logoCapibaraNeondoble.svg");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: min(75%, 1000px) auto;
+
+  opacity: .24;
+}
+
+/* Electricidad original */
+
+.cms-layout .cms-electric-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: .85;
+  pointer-events: none;
+}
+
+/* Contenido por encima del fondo */
+
+.cms-layout .cms-main {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.cms-layout .cms-content,
+.cms-layout .dashboard-content,
+.cms-layout .dashboard-page {
+  background: transparent !important;
+}
+
+/* Tarjetas administrativas */
+
+.cms-layout .dashboard-card {
+  background: rgba(0, 0, 0, .55);
+  border: 1px solid rgba(0, 85, 255, .55);
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(0, 85, 255, .12);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.cms-layout .dashboard-card:hover {
+  border-color: #00eaff;
+  box-shadow: 0 0 22px rgba(0, 85, 255, .28);
+}
+
+.cms-layout .dashboard-title {
+  color: #00eaff;
+  text-shadow: 0 0 12px rgba(0, 85, 255, .5);
+  font-family: "Orbitron", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.cms-layout .cms-sidebar {
+  z-index: 1100;
+}
+
+.cms-layout .cms-menu-overlay {
+  z-index: 1090;
+}
+
+/* Formularios administrativos */
+
+.cms-layout .cyber-input,
+.cms-layout .cyber-select,
+.cms-layout .cyber-textarea {
+  background: rgba(0, 0, 0, .65);
+  border-color: rgba(0, 85, 255, .65);
+  color: white;
+  font-size: 16px;
+}
+
+.cms-layout .cyber-input:focus,
+.cms-layout .cyber-select:focus,
+.cms-layout .cyber-textarea:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 12px rgba(0, 234, 255, .25);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .cms-layout .cms-background::before {
+    background-size: 88% auto;
+    opacity: .20;
+  }
+
+  .cms-layout .cms-electric-stage {
+    opacity: .65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cms-layout .cms-background *,
+  .cms-layout .dashboard-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* CAPIBARA MOBILE FX */
+
+@keyframes cmsMobileEnergy {
+  0%, 100% {
+    opacity: .28;
+    transform: scale(.98);
+  }
+
+  50% {
+    opacity: .48;
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 900px) {
+
+  .cms-layout .cms-background::before {
+    background-size: 92% auto;
+    animation: cmsMobileEnergy 6s ease-in-out infinite;
+  }
+
+  .cms-layout .dashboard-card {
+    background: rgba(0, 0, 0, .48);
+    border: 1px solid rgba(0, 170, 255, .55);
+    border-radius: 16px;
+  }
+
+  .cms-layout .dashboard-title {
+    font-size: clamp(18px, 5vw, 26px);
+  }
+
+  .cms-layout .cms-content {
+    padding: 14px;
+  }
+
+  .cms-layout .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cms-layout .form-actions > button {
+    flex: 1 1 125px;
+    min-height: 46px;
+  }
+
+  .cms-layout .sidebar-item {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cms-layout .cms-background::before {
+    animation: none;
+    opacity: .35;
+  }
+}
+
+
+/* CAPIBARA CMS MODULES V3 */
+
+.cms-layout .cms-module-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cms-layout .cms-technology-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+}
+
+.cms-layout .cms-technology-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #00eaff;
+  margin-bottom: 20px;
+}
+
+.cms-layout .cms-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.cms-layout .cms-record-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 85, 255, .12);
+  border: 1px solid rgba(0, 85, 255, .65);
+  border-radius: 9px;
+  color: #00eaff;
+  cursor: pointer;
+}
+
+.cms-layout .cms-record-actions button:hover {
+  border-color: #00eaff;
+  background: rgba(0, 85, 255, .3);
+}
+
+.cms-layout .cms-record-actions button.danger {
+  border-color: #ff0055;
+  color: #ff6688;
+}
+
+.cms-layout .cms-record-actions button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.cms-layout .cms-settings-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cms-layout .cms-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px;
+  background: rgba(0, 0, 0, .4);
+  border: 1px solid rgba(0, 85, 255, .4);
+  border-radius: 10px;
+}
+
+.cms-layout .cms-setting-row input {
+  width: 22px;
+  height: 22px;
+  accent-color: #0055ff;
+}
+
+.cms-layout .btn-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+@media (max-width: 600px) {
+
+  .cms-layout .cms-technology-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cms-layout .cms-module-heading .btn-add {
+    width: 100%;
+  }
+
+  .cms-layout .cms-record-actions {
+    justify-content: space-between;
+  }
+
+  .cms-layout .cms-record-actions button {
+    flex: 1 1 44px;
+  }
+}
+
+
+/* CAPIBARA RESPONSIVE V4 */
+
+.cms-layout,
+.cms-layout *,
+.cms-layout *::before,
+.cms-layout *::after {
+  box-sizing: border-box;
+}
+
+.cms-layout {
+  min-width: 0;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+.cms-layout .cms-background {
+  position: fixed;
+  inset: 0 0 0 var(--cms-sidebar-width);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cms-layout .cms-background::before {
+  background-image:
+    url("../../../assets/logoNeonCapibara.svg");
+  background-size: min(80%, 950px) auto;
+  opacity: .42;
+  animation: capibaraDashboardEnergy
+    7s ease-in-out infinite;
+}
+
+@keyframes capibaraDashboardEnergy {
+  0%, 100% {
+    opacity: .32;
+    transform: scale(.98);
+  }
+  50% {
+    opacity: .48;
+    transform: scale(1.02);
+  }
+}
+
+.cms-layout .cms-electric-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .85;
+}
+
+.cms-layout .cms-main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  max-width: 100%;
+  background: transparent;
+}
+
+.cms-layout .cms-content,
+.cms-layout .dashboard-content,
+.cms-layout .dashboard-page {
+  min-width: 0;
+  max-width: 100%;
+  background: transparent !important;
+}
+
+.cms-layout .dashboard-card {
+  min-width: 0;
+  max-width: 100%;
+  background: rgba(0, 0, 0, .55);
+  overflow-wrap: anywhere;
+}
+
+.cms-layout input,
+.cms-layout textarea,
+.cms-layout select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cms-layout img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
 
   .cms-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cms-layout .cms-background {
+    inset: 0;
+  }
+
+  .cms-layout .cms-background::before {
+    background-size: 94% auto;
+    opacity: .35;
+  }
+
+
+
+  .cms-layout .cms-sidebar {
+    position: fixed;
+    width: min(290px, 88vw);
+    height: 100dvh;
+    z-index: 1100;
+  }
+
+  .cms-layout .cms-menu-overlay {
+    z-index: 1090;
+  }
+
+  .cms-layout .cms-content {
+    padding: 14px;
+  }
+
+  .cms-layout .dashboard-card {
+    padding: 16px;
+  }
+
+  .cms-layout .dashboard-title {
+    font-size: clamp(20px, 5vw, 28px);
+  }
+
+  .cms-layout .cms-topbar {
+    gap: 8px;
+  }
+
+  .cms-layout .topbar-left,
+  .cms-layout .topbar-brand {
+    min-width: 0;
+  }
+
+  .cms-layout .topbar-brand h1 {
+    font-size: clamp(11px, 3.5vw, 19px);
+  }
+
+  .cms-layout .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cms-layout .cms-background::before {
+    animation: none;
+  }
+}
+
+/* CAPIBARA ELECTRIC FIX V5 */
+
+.cms-layout {
+  isolation: isolate;
+}
+
+.cms-layout .cms-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+.cms-layout .cms-electric-stage {
+  display: grid !important;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .95;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cms-layout .cms-electric-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cms-layout .cms-background::before {
+  background-image:
+    url("../../../assets/logoNeonCapibara.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(85%, 950px) auto;
+  opacity: .35;
+}
+
+.cms-layout .cms-main {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+}
+
+@media (max-width: 900px) {
+
+  .cms-layout .cms-electric-stage {
+    display: grid !important;
+    opacity: .85;
+  }
+
+  .cms-layout .cms-electric-stage img {
     display: block;
-    width: 100%;
+    width: 94%;
+    height: auto;
+    max-height: 85svh;
+    object-fit: contain;
+    animation: capibaraMobilePulse
+      6s ease-in-out infinite;
   }
 
+  .cms-layout .cms-background::before {
+    background-size: 94% auto;
+    opacity: .25;
+  }
+}
 
-  .cms-main {
-    width: 100%;
+@keyframes capibaraMobilePulse {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.98);
+  }
+  50% {
+    opacity: .8;
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cms-layout .cms-electric-stage img,
+  .cms-layout .cms-background::before {
+    animation: none !important;
+  }
+}
+
+
+/* CAPIBARA SINGLE LOGO V6 */
+
+.cms-layout .cms-background {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Desactivar el segundo logotipo */
+
+.cms-layout .cms-background::before,
+.cms-layout .cms-background::after {
+  content: none !important;
+  background: none !important;
+  animation: none !important;
+}
+
+/* Unica capa grafica */
+
+.cms-layout .cms-electric-stage {
+  position: absolute;
+  inset: 0;
+  display: grid !important;
+  place-items: center;
+  opacity: .85;
+  z-index: 1;
+}
+
+.cms-layout .cms-electric-stage
+.visual-fx-electric-image {
+  width: 82%;
+  height: 82%;
+  max-width: 950px;
+  object-fit: contain;
+}
+
+.cms-layout .cms-main {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+}
+
+@media (max-width: 900px) {
+
+  .cms-layout .cms-electric-stage {
+    opacity: .78;
   }
 
-
-  .dashboard-content {
-    padding: 15px;
-    width: 100%;
+  .cms-layout .cms-electric-stage
+  .visual-fx-electric-image {
+    width: 94%;
+    height: 85%;
   }
-
 }

@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { GoArrowUpRight } from "react-icons/go";
 import "./CardNav.css";
@@ -12,7 +12,7 @@ const CardNav = ({
   menuColor,
   buttonBgColor,
   buttonTextColor,
-  logoUrl = "" // Recibe el logo dinámico de tu CMS
+  logoUrl = ""
 }) => {
   const [openModal, setOpenModal] = useState(false);
   const [isHamburgerOpen, setIsHamburgerOpen] = useState(false);
@@ -28,19 +28,10 @@ const CardNav = ({
 
     const content = nav.querySelector(".card-nav-content");
 
-    gsap.set(nav, {
-      height: 60,
-      overflow: "hidden"
-    });
+    gsap.set(nav, { height: 60, overflow: "hidden" });
+    gsap.set(cardsRef.current, { y: 40, opacity: 0 });
 
-    gsap.set(cardsRef.current, {
-      y: 40,
-      opacity: 0
-    });
-
-    const tl = gsap.timeline({
-      paused: true
-    });
+    const tl = gsap.timeline({ paused: true });
 
     tl.to(nav, {
       height: content.scrollHeight + 60,
@@ -63,13 +54,16 @@ const CardNav = ({
     return tl;
   };
 
+  // ✅ FIX: deps estables + requestAnimationFrame para que scrollHeight no sea 0
   useLayoutEffect(() => {
-    tlRef.current = createTimeline();
-
+    const id = requestAnimationFrame(() => {
+      tlRef.current = createTimeline();
+    });
     return () => {
+      cancelAnimationFrame(id);
       tlRef.current?.kill();
     };
-  }, [items]);
+  }, []);
 
   const toggleMenu = () => {
     if (!tlRef.current) return;
@@ -87,24 +81,38 @@ const CardNav = ({
     }
   };
 
+  // ✅ FIX: cerrar menú desde links
+  const closeMenu = () => {
+    if (!tlRef.current) return;
+    setIsHamburgerOpen(false);
+    setIsExpanded(false);
+    tlRef.current.reverse();
+  };
+
   const normalCards = items.slice(0, -1);
   const contactCard = items.at(-1);
+
+  const handleLinkClick = (e, link) => {
+    if (link.href === "email") {
+      e.preventDefault();
+      setOpenModal(true);
+      closeMenu();
+      return;
+    }
+    closeMenu();
+  };
 
   return (
     <div className={`card-nav-container ${className}`}>
       <nav
         ref={navRef}
         className={`card-nav ${isExpanded ? "open" : ""}`}
-        style={{
-          "--nav-color": baseColor
-        }}
+        style={{ "--nav-color": baseColor }}
       >
         <div className="card-nav-top">
           <div
             className={`hamburger-menu ${isHamburgerOpen ? "open" : ""}`}
-            style={{
-              color: menuColor || "#00eaff"
-            }}
+            style={{ color: menuColor || "#00eaff" }}
             onClick={toggleMenu}
             onKeyDown={(e) => e.key === "Enter" && toggleMenu()}
             role="button"
@@ -116,13 +124,14 @@ const CardNav = ({
             <div className="hamburger-line" />
           </div>
 
-          {/* LOGO DINÁMICO CENTRADO */}
           {logoUrl && (
             <div className="card-nav-logo-center">
-              <img 
-                src={logoUrl} 
-                alt="Logo Empresa" 
-                style={{ height: "35px", width: "auto", objectFit: "contain" }} 
+              <img
+                loading="lazy"
+                decoding="async"
+                src={logoUrl}
+                alt="Logo Empresa"
+                style={{ height: "35px", width: "auto", objectFit: "contain" }}
               />
             </div>
           )}
@@ -137,7 +146,7 @@ const CardNav = ({
             onClick={() => {
               const mensaje = `¡Hola, Zeus! 👋\n\nAcabo de visitar tu portafolio y me interesa conocer más sobre tu trabajo.`;
               window.open(
-                `https://wa.me{encodeURIComponent(mensaje)}`,
+                `https://wa.me/51935976512?text=${encodeURIComponent(mensaje)}`,
                 "_blank"
               );
             }}
@@ -169,12 +178,7 @@ const CardNav = ({
                         className="nav-card-link"
                         target={link.href?.startsWith("http") ? "_blank" : undefined}
                         rel="noopener noreferrer"
-                        onClick={(e) => {
-                          if (link.href === "email") {
-                            e.preventDefault();
-                            setOpenModal(true);
-                          }
-                        }}
+                        onClick={(e) => handleLinkClick(e, link)}
                       >
                         <GoArrowUpRight />
                         {link.label}
@@ -201,7 +205,14 @@ const CardNav = ({
                 <div className="nav-card-label">{contactCard.label}</div>
                 <div className="nav-card-links">
                   {contactCard.links?.map((link, i) => (
-                    <a key={i} href={link.href} className="nav-card-link">
+                    <a
+                      key={i}
+                      href={link.href === "email" ? "#" : link.href}
+                      className="nav-card-link"
+                      target={link.href?.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      onClick={(e) => handleLinkClick(e, link)}
+                    >
                       <GoArrowUpRight />
                       {link.label}
                     </a>

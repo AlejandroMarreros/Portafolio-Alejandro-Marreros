@@ -229,3 +229,9 @@ width:100%;
 }
 
 }
+/* V10: avoid persistent transforms and blur on every card */
+.scroll-reveal{filter:none;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.scroll-reveal.active{transform:none;filter:none}
+.scroll-reveal.active :is(.experience-card,.skill-card,.project-card){animation:none!important}
+@media(pointer:coarse){.scroll-reveal.active :is(.experience-card,.skill-card,.project-card):is(:hover,:active){transform:none!important;filter:none!important}}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;filter:none}}

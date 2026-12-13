@@ -1,150 +1,91 @@
-import React from "react";
-import {useNavigate,useLocation} from "react-router-dom";
-import "./../../Dashboard/styles/sidebar.css";
+import { NavLink } from "react-router-dom";
 
+import {
+  LayoutDashboard,
+  Fingerprint,
+  Compass,
+  Rocket,
+  UserRound,
+  Briefcase,
+  Folder,
+  Cpu,
+  PanelBottom,
+  Settings,
+  Mail, Images, Trash2,
+  X
+} from "lucide-react";
 
-const Sidebar=()=>{
+import logo from "../../../assets/logoNeonCapibara.svg";
+import "../styles/sidebar.css";
 
-const navigate=useNavigate();
-const location=useLocation();
-
-
-const menuItems=[
-
-{
-id:"dashboard",
-label:"Dashboard",
-icon:"⚡",
-path:"/admin"
-},
-
-{
-id:"identity",
-label:"Identidad",
-icon:"🎨",
-path:"/admin/identity"
-},
-
-{
-id:"navbar",
-label:"Navbar",
-icon:"🧭",
-path:"/admin/navbar"
-},
-
-{
-id:"hero",
-label:"Hero",
-icon:"🚀",
-path:"/admin/hero"
-},
-
-{
-id:"about",
-label:"Sobre mí",
-icon:"👤",
-path:"/admin/about"
-},
-
-{
-id:"experience",
-label:"Experiencia",
-icon:"💼",
-path:"/admin/experience"
-},
-
-{
-id:"projects",
-label:"Proyectos",
-icon:"🚀",
-path:"/admin/projects"
-},
-
-{
-id:"technologies",
-label:"Tecnologías",
-icon:"⚙️",
-path:"/admin/technologies"
-},
-
-{
-id:"footer",
-label:"Footer",
-icon:"🦶",
-path:"/admin/footer"
-},
-
-{
-id:"settings",
-label:"Ajustes",
-icon:"🔧",
-path:"/admin/settings"
-}
-
+const menuItems = [
+  ["Dashboard", "/admin", LayoutDashboard],
+  ["Identidad", "/admin/identity", Fingerprint],
+  ["Navbar", "/admin/navbar", Compass],
+  ["Hero", "/admin/hero", Rocket],
+  ["Sobre mí", "/admin/about", UserRound],
+  ["Experiencia", "/admin/experience", Briefcase],
+  ["Proyectos", "/admin/projects", Folder],
+  ["Tecnologías", "/admin/technologies", Cpu],
+  ["Contacto", "/admin/contact", Mail],
+  ["Multimedia", "/admin/media", Images],
+  ["Papelera", "/admin/trash", Trash2],
+  ["Footer", "/admin/footer", PanelBottom],
+  ["Ajustes", "/admin/settings", Settings]
 ];
 
+export default function Sidebar({ open, onClose }) {
+  return (
+    <aside
+      id="capibara-sidebar"
+      className={`cms-sidebar ${open ? "is-open" : ""}`}
+    >
 
-return(
+      <button
+        className="sidebar-close"
+        type="button"
+        onClick={onClose}
+        aria-label="Cerrar menú"
+      >
+        <X size={24} />
+      </button>
 
-<aside className="cms-sidebar">
+      <div className="sidebar-logo">
+        <img
+          src={logo}
+          alt="CAPIBARA-CODEX"
+          className="sidebar-brand-logo"
+        />
+        <h2>CAPIBARA-CODEX</h2>
+        <p>ROOT ADMIN</p>
+      </div>
 
+      <nav
+        className="sidebar-menu"
+        aria-label="Navegación administrativa"
+      >
+        {menuItems.map(([label, path, Icon]) => (
+          <NavLink
+            key={path}
+            to={path}
+            end={path === "/admin"}
+            onClick={onClose}
+            className={({ isActive }) =>
+              `sidebar-item ${isActive ? "active" : ""}`
+            }
+          >
+            <Icon size={20} />
+            <span className="sidebar-label">
+              {label}
+            </span>
+          </NavLink>
+        ))}
+      </nav>
 
-<div className="sidebar-logo">
+      <div className="sidebar-system">
+        CAPIBARA-CODEX
+      </div>
 
-<h2>CAPIBARA-CODEX</h2>
-
-<p>ROOT ADMIN</p>
-
-</div>
-
-
-<nav className="sidebar-menu">
-
-
-{
-menuItems.map(item=>(
-
-<button
-
-key={item.id}
-
-type="button"
-
-className={
-location.pathname===item.path
-?"sidebar-item active"
-:"sidebar-item"
+    </aside>
+  );
 }
-
-onClick={()=>navigate(item.path)}
-
->
-
-<span className="sidebar-icon">
-{item.icon}
-</span>
-
-
-<span className="sidebar-label">
-{item.label}
-</span>
-
-
-</button>
-
-))
-
-}
-
-
-</nav>
-
-
-</aside>
-
-);
-
-};
-
-
-export default Sidebar;

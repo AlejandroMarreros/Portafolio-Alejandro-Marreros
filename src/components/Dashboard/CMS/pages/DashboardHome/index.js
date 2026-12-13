@@ -1,1 +1,2 @@
-export {default} from "./DashboardHome"
+export { default as DashboardHome } from "./DashboardHome";
+export { default } from "./DashboardHome";

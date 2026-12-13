@@ -1,0 +1,449 @@
+.public-fx-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  background: #030509;
+}
+
+.public-fx-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 65, 160, .18),
+    transparent 75%
+  );
+}
+
+.public-fx-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+/* Permitir que se vea el fondo global */
+.public-fx-content > section,
+.public-fx-content > footer {
+  background: transparent !important;
+}
+
+.public-fx-background .electric-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.public-fx-background canvas {
+  pointer-events: none;
+}
+
+.public-fx-static-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(82%, 950px);
+  height: 90%;
+  object-fit: contain;
+  opacity: .13;
+  pointer-events: none;
+}
+
+.public-fx-lightning .public-fx-background {
+  opacity: .75;
+}
+
+.public-fx-static-bolt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .30;
+}
+
+/* Desactivar antiguos fondos gráficos redundantes */
+.public-fx-section .hero-bg-logo {
+  display: none;
+}
+
+/* Móviles de gama baja */
+@media (max-width: 900px) {
+  .public-fx-static-logo {
+    width: 88%;
+    opacity: .18;
+  }
+
+  .public-fx-background {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 65, 160, .10),
+      transparent 80%
+    );
+  }
+
+  .public-fx-static-bolt {
+    opacity: .22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-fx-background,
+  .public-fx-background * {
+    animation: none !important;
+  }
+}
+
+
+/* CAPIBARA GLOBAL FX OVERRIDE */
+
+.public-fx-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  background: #000;
+}
+
+.public-fx-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 65, 180, .15),
+    #000 85%
+  );
+}
+
+.public-fx-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+
+/* Quitar los fondos anteriores de las secciones */
+
+.public-fx-content > *,
+.public-fx-section .hero,
+.public-fx-section .about,
+.public-fx-section .experience,
+.public-fx-section .projects,
+.public-fx-section .contact,
+.public-fx-section .footer {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* CAPIBARA ELECTRICO */
+
+.public-fx-logo .public-fx-background {
+  opacity: 1;
+}
+
+.public-fx-logo .electric-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.public-fx-logo .public-fx-static-logo {
+  width: min(85%, 1100px);
+  height: 90%;
+  object-fit: contain;
+  opacity: .22;
+}
+
+/* RELAMPAGO ELECTRICO */
+
+.public-fx-lightning .public-fx-background {
+  opacity: 1;
+}
+
+.public-fx-lightning .lightning-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .85;
+}
+
+.public-fx-lightning .public-fx-static-bolt {
+  opacity: .4;
+}
+
+/* Transicion visual entre secciones */
+
+.public-fx-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    #000 0%,
+    transparent 12%,
+    transparent 88%,
+    #000 100%
+  );
+}
+
+/* Optimizacion para moviles */
+
+@media (max-width: 900px) {
+
+  .public-fx-logo .public-fx-static-logo {
+    width: 90%;
+    opacity: .24;
+  }
+
+  .public-fx-lightning .public-fx-static-bolt {
+    opacity: .35;
+  }
+
+  .public-fx-background {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 55, 140, .12),
+      #000 90%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .public-fx-background,
+  .public-fx-background * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* CAPIBARA MOBILE FX */
+
+@keyframes publicMobileCapibara {
+  0%, 100% {
+    opacity: .30;
+    transform: translate(-50%, -50%) scale(.98);
+  }
+
+  50% {
+    opacity: .48;
+    transform: translate(-50%, -50%) scale(1.035);
+  }
+}
+
+@keyframes publicMobileLightning {
+  0%, 100% {
+    opacity: .32;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: .70;
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 900px) {
+
+  .public-fx-logo .public-fx-static-logo {
+    opacity: .38;
+    animation: publicMobileCapibara
+      6s ease-in-out infinite;
+  }
+
+  .public-fx-lightning .public-fx-static-bolt {
+    opacity: .55;
+    animation: publicMobileLightning
+      5s ease-in-out infinite;
+  }
+
+  .public-fx-background {
+    contain: paint;
+  }
+
+  .public-fx-content {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .public-fx-static-logo,
+  .public-fx-static-bolt {
+    animation: none !important;
+  }
+}
+
+
+/* CAPIBARA RESPONSIVE V4 */
+
+.public-fx-section,
+.public-fx-section *,
+.public-fx-section *::before,
+.public-fx-section *::after {
+  box-sizing: border-box;
+}
+
+.public-fx-section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.public-fx-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.public-fx-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.public-fx-static-logo {
+  width: min(86%, 1000px);
+  height: min(85%, 850px);
+  opacity: .32;
+}
+
+.public-fx-background canvas {
+  display: block;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.public-fx-content > section,
+.public-fx-content > footer {
+  max-width: 100%;
+  min-width: 0;
+  background: transparent !important;
+}
+
+@media (max-width: 900px) {
+
+  .public-fx-logo .public-fx-static-logo {
+    width: 92%;
+    height: auto;
+    max-height: 80vh;
+    opacity: .42;
+  }
+
+  .public-fx-lightning .public-fx-static-bolt {
+    opacity: .55;
+  }
+
+  .public-fx-section .hero-layout,
+  .public-fx-section .hero-content {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .public-fx-section .hero-content {
+    margin-top: 24px;
+  }
+
+  .public-fx-section .hero-badge {
+    margin-bottom: 24px;
+    max-width: 100%;
+  }
+
+  .public-fx-section .hero-layout {
+    transform: none;
+    animation: none;
+    padding: 14px;
+  }
+
+  .public-fx-section .hero {
+    min-height: 100svh;
+    padding: 100px 12px 40px;
+  }
+
+  .public-fx-section .about,
+  .public-fx-section .experience,
+  .public-fx-section .projects,
+  .public-fx-section .contact {
+    padding-inline: 16px;
+  }
+
+  .public-fx-section .about-layout {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "text"
+      "profile"
+      "skills"
+      "flow";
+    gap: 28px;
+  }
+
+  .public-fx-section .about-text-card {
+    min-width: 0;
+    min-height: 0;
+    transform: none;
+  }
+
+  .public-fx-section .about-text {
+    padding: 20px;
+  }
+
+  .public-fx-section .projects-grid,
+  .public-fx-section .faq-row {
+    grid-template-columns:
+      repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 18px;
+  }
+
+  .public-fx-section .project-card {
+    min-height: 0;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .public-fx-section .faq-item {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .public-fx-section .project-gallery {
+    min-width: 0;
+  }
+
+  .public-fx-section img {
+    max-width: 100%;
+  }
+}
+
+/* V10 FX: one graphic per section */
+.public-fx-background>.visual-fx-engine,.public-fx-background>.visual-fx-fallback{position:absolute;inset:0;opacity:.65}
+.public-fx-background .visual-fx-electric-image{max-height:85vh;opacity:.45}
+.public-fx-section:not(.fx-visible) .visual-fx-electric-image,.public-fx-section:not(.fx-visible) .cc-bolt{animation-play-state:paused!important}
+.public-fx-background .cc-bolt{opacity:.48;filter:drop-shadow(0 0 6px #006dff);animation:ccFlash 3.8s ease-in-out infinite}
+@keyframes ccFlash{0%,100%{opacity:.28}44%{opacity:.58}48%{opacity:.8}54%{opacity:.38}70%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.public-fx-background .cc-bolt{animation:none!important}}
+.cc-public-tech{padding:clamp(40px,8vw,90px) 16px;text-align:center;color:white;font-family:Inter,sans-serif}.cc-public-tech>div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.cc-public-tech span{display:flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid #125fa5;border-radius:12px;background:#061423}.cc-public-tech img{width:28px;height:28px;object-fit:contain}

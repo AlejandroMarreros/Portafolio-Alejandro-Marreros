@@ -1,4 +1,4 @@
-import React from "react";
+import { safeLink } from "../../Dashboard/CMS/contentUtils";
 import "./Footer.css";
 import logoCapibara from "../../../assets/logoNeonCapibara.svg";
 
@@ -37,7 +37,7 @@ Quedo atento(a) a tu respuesta.
 ¡Muchas gracias!`;
 
 
-  console.log("Footer data:", data);
+
 
 
   return (
@@ -95,7 +95,7 @@ Quedo atento(a) a tu respuesta.
 
               <a
                 key={link.id}
-                href={link.url}
+                href={safeLink(link.url)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -116,14 +116,14 @@ Quedo atento(a) a tu respuesta.
 
           <p className="footer-branding">
 
-            © {new Date().getFullYear()} Alejandro Marreros (MARRUECOS) ||
+            © {new Date().getFullYear()} {data.copyright || data.title} ||
 
             <span className="capibara-brand">
 
               CAPIBARA-CODEX
 
               <img
-                src={logoCapibara}
+                src={data.logo || logoCapibara}
                 alt="Capibara Codex"
               />
 

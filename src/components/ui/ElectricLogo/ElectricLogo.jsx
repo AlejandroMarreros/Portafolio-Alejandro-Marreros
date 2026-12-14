@@ -13,7 +13,7 @@ const CELL = 4;
 const FAR = 1e20;
 const ARCS = 5;
 const PULSES = 3;
-const PIXEL_BUDGET = 4e6;
+const PIXEL_BUDGET = 1.2e6;
 
 const hexToRgb = (hex) => {
   let h = String(hex || '').replace('#', '');
@@ -625,7 +625,7 @@ const ElectricLogo = ({
     const applyResize = () => {
       width = Math.max(1, container.clientWidth);
       height = Math.max(1, container.clientHeight);
-      renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+      renderer.dpr = Math.min(window.devicePixelRatio || 1, 1.25, Math.sqrt(PIXEL_BUDGET / (width * height)));
       renderer.setSize(width, height);
       uniforms.uResolution.value = [width, height];
     };
@@ -634,6 +634,12 @@ const ElectricLogo = ({
 
     const frame = (now) => {
       raf = 0;
+      if (!visible || document.hidden || gl.isContextLost()) {
+        if (visible && !gl.isContextLost()) raf = requestAnimationFrame(frame);
+        last = now;
+        return;
+      }
+      if (!resizePending && now - last < 22) { raf = requestAnimationFrame(frame); return; }
       if (resizePending) { resizePending = false; applyResize(); }
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));

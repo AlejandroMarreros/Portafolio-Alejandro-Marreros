@@ -24,11 +24,12 @@ const Lightning = ({
 
             const dpr = Math.min(
                 window.devicePixelRatio || 1,
-                isMobile ? 1 : 1.5
+                isMobile ? 1 : 1.25,
+                Math.sqrt(900000 / Math.max(1, canvas.clientWidth * canvas.clientHeight))
             );
 
-            canvas.width = canvas.clientWidth * dpr;
-            canvas.height = canvas.clientHeight * dpr;
+            canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+            canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
 
         };
 
@@ -52,6 +53,7 @@ const Lightning = ({
 
 
         if(!gl){
+            window.removeEventListener("resize", resizeCanvas);
             console.error("WebGL no soportado");
             return;
         }
@@ -458,14 +460,14 @@ const Lightning = ({
 
 
         const fps =
-        isMobile ? 30 : 60;
+        isMobile ? 30 : 45;
 
 
 
         const render = (time)=>{
 
 
-            if(
+            if (!gl.isContextLost() && !document.hidden &&
                 time-lastFrame >
                 1000/fps
             ){

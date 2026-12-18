@@ -1,308 +1,65 @@
-.floating-contact{
-position:fixed;
-right:30px;
-bottom:250px;
-z-index:9999;
-}
-
-.floating-button{
-width:70px;
-height:70px;
-border-radius:50%;
-background:#000;
-border:2px solid #0055ff;
-display:flex;
-align-items:center;
-justify-content:center;
-cursor:pointer;
-box-shadow:
-0 0 15px #0055ff,
-0 0 35px rgba(0,85,255,.5);
-transition:.4s ease;
-position:relative;
-z-index:10;
-}
-
-.floating-button img{
-width:50px;
-height:50px;
-object-fit:contain;
-}
-
-.floating-button:hover{
-transform:scale(1.15);
-box-shadow:
-0 0 25px #00eaff,
-0 0 50px #0055ff;
-}
-
-.floating-menu{
-position:absolute;
-right:35px;
-bottom:35px;
-width:260px;
-height:260px;
-display:flex;
-justify-content:center;
-align-items:center;
-animation:rotateIn .4s ease;
-}
-
-
-.floating-item{
-
-position:absolute;
-
-width:70px;
-height:70px;
-
-border-radius:50%;
-
-background:#050505;
-
-border:1px solid #0055ff;
-
-display:flex;
-
-flex-direction:column;
-
-align-items:center;
-
-justify-content:center;
-
-gap:4px;
-
-color:white;
-
-text-decoration:none;
-
-font-family:monospace;
-
-font-size:11px;
-
-box-shadow:
-
-0 0 15px rgba(0,85,255,.5);
-
-transition:.35s ease;
-
-}
-
-
-.floating-item img{
-
-width:38px;
-height:38px;
-object-fit:contain;
-
-}
-
-
-.floating-item span{
-
-color:#00eaff;
-font-size:11px;
-
-}
-
-
-
-.floating-item:hover{
-
-transform:scale(1.2);
-
-border-color:#00eaff;
-
-box-shadow:
-
-0 0 25px #00eaff;
-
-}
-
-
-
-/* posiciones orbitas */
-
-.floating-item:nth-child(1){
-
-transform:translateY(-105px);
-
-}
-
-
-.floating-item:nth-child(2){
-
-transform:translateX(-110px);
-
-}
-
-
-.floating-item:nth-child(3){
-
-transform:translateX(110px);
-
-}
-
-
-.floating-item:nth-child(4){
-
-transform:translateY(105px);
-
-}
-
-
-/* animacion */
-
-@keyframes rotateIn{
-
-from{
-
-opacity:0;
-
-transform:scale(.3) rotate(-90deg);
-
-}
-
-to{
-
-opacity:1;
-
-transform:scale(1) rotate(0deg);
-
-}
-
-}
-
-
-
-@media(max-width:700px){
-
-.floating-contact{
-
-right:20px;
-bottom:170px;
-
-}
-
-
-.floating-button{
-
-width:60px;
-height:60px;
-
-}
-
-
-.floating-button img{
-
-width:42px;
-
-}
-
-
-.floating-menu{
-
-width:220px;
-height:220px;
-right:30px;
-bottom:30px;
-
-}
-
-
-.floating-item{
-
-width:60px;
-height:60px;
-
-}
-
-
-.floating-item:nth-child(1){
-
-transform:translateY(-90px);
-
-}
-
-
-.floating-item:nth-child(2){
-
-transform:translateX(-90px);
-
-}
-
-
-.floating-item:nth-child(3){
-
-transform:translateX(90px);
-
-}
-
-
-.floating-item:nth-child(4){
-
-transform:translateY(90px);
-
-}
-
-}
-
-/* ============================================================
-   EFECTO RETROCESO del botón principal
-   ============================================================ */
-.floating-button {
-  transition:
-    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.4s ease,
-    background 0.4s ease;
-}
-
-.floating-button img {
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* Abierto: rota 180° y se hunde */
-.floating-button.open {
-  transform: scale(0.92) rotate(180deg);
-  background: #001a33;
-  box-shadow:
-    0 0 25px #00eaff,
-    0 0 50px #0055ff,
-    inset 0 0 20px rgba(0, 234, 255, 0.4);
-}
-
-.floating-button.open img {
-  transform: rotate(-180deg); /* el capibara no queda boca abajo */
-}
-
-.floating-button:active {
-  transform: scale(0.85);
-}
-
-/* ============================================================
-   Iconos reales en los items
-   ============================================================ */
-.floating-item img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 4px rgba(0, 234, 255, 0.5));
-  transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.floating-item:hover img {
-  transform: scale(1.15);
-  filter: drop-shadow(0 0 8px rgba(0, 234, 255, 0.9));
-}
-
-@media (max-width: 700px) {
-  .floating-item img {
-    width: 26px;
-    height: 26px;
-  }
-}
-/* V10: five controls fit small viewports */
-.floating-contact{right:max(12px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
-.floating-menu{right:0;bottom:calc(100% + 12px);width:max-content;height:auto;max-height:calc(100dvh - 110px);overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(68px,1fr));gap:8px;padding:8px;border:1px solid #125fa5;border-radius:16px;background:#030913ed;animation:rotateIn .2s ease}
-.floating-menu .floating-item:nth-child(n){position:relative;transform:none;width:76px;height:64px;border-radius:12px}.floating-menu .floating-item:hover{transform:none}.floating-menu .floating-item:focus-visible{outline:2px solid #00eaff}
-@media(max-width:360px){.floating-menu .floating-item:nth-child(n){width:68px;height:58px}.floating-button{width:52px;height:52px}}
+/* R5: conserva el menú compacto de R4 y separa el acceso administrativo. */
+.floating-contact{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:calc(100vw - 28px)}
+.floating-button,.floating-login{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;background:#000;color:#fff;border:1px solid #00dcff;border-radius:999px;cursor:pointer;text-decoration:none;font-weight:700;position:relative;isolation:isolate}
+.floating-button{min-height:56px;padding:5px 16px 5px 8px;font-size:15px;overflow:hidden;box-shadow:0 0 13px #008cff88;animation:r5-cta 3s ease-in-out infinite;transition:transform .2s}
+.floating-button img{width:44px;height:44px;object-fit:contain}
+.floating-button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff44 50%,transparent 65%);transform:translateX(-120%);animation:r5-shine 4s infinite;pointer-events:none;z-index:-1}
+.floating-button.open{animation:none;box-shadow:0 0 18px #00dcff88}
+.floating-login{min-height:44px;padding:5px 12px;font-size:12px;border-color:#65869a;box-shadow:0 0 9px #00b7ff30}
+.floating-login img{width:29px;height:29px;object-fit:contain}
+.floating-login:hover,.floating-login:focus-visible{border-color:#00dcff;box-shadow:0 0 14px #00dcff70}
+.floating-menu{position:absolute;right:0;bottom:calc(100% + 12px);display:grid;grid-template-columns:repeat(2,minmax(84px,1fr));gap:12px;padding:13px;background:#000;border:1px solid #126eaa;border-radius:16px;max-height:calc(100dvh - 160px);overflow:auto;box-sizing:border-box;max-width:100%;width:224px}
+.floating-menu .floating-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;padding:6px;color:#fff;font-size:11px;text-decoration:none;border-radius:12px;box-sizing:border-box}
+.floating-item img{width:30px;height:30px;object-fit:contain}
+.floating-item span{color:#fff}
+.floating-button:hover{transform:translateY(-2px) scale(1.04)}
+.floating-button:active{transform:scale(.96)}
+.floating-contact :focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:700px){.floating-button{min-height:48px;font-size:13px;padding-right:12px}.floating-button img{width:35px;height:35px}.floating-login{font-size:11px}.floating-menu{gap:9px;padding:10px;width:214px}}
+@keyframes r5-cta{0%,100%{box-shadow:0 0 10px #008cff88}50%{box-shadow:0 0 23px #00dcffbb,inset 0 0 10px #006cff55}}
+@keyframes r5-shine{0%,35%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.floating-button,.floating-button::after{animation:none;transition:none}}
+
+/* R5: efectos eléctricos compartidos, sin WebGL. */
+.r5-social{--r5-color:#00dcff;--r5-glow:#00dcff66;position:relative;isolation:isolate;background:#000;border:1px solid var(--r5-color);box-shadow:0 0 8px var(--r5-glow);border-radius:12px;transition:transform .2s,box-shadow .2s}
+.r5-whatsapp{--r5-color:#25e576;--r5-glow:#25e57666}
+.r5-linkedin{--r5-color:#199cff;--r5-glow:#199cff80;animation:r5-social-pulse 3s infinite .5s}
+.r5-github{--r5-color:#d9bcff;--r5-glow:#c18aff77;animation:r5-social-pulse 3.5s infinite 1s}
+.r5-mail{--r5-color:#ff535d;--r5-glow:#ff535d77;animation:r5-social-pulse 3.8s infinite 1.5s}
+.r5-social.r5-whatsapp::after{content:"";position:absolute;inset:-1px;border:1px solid var(--r5-color);border-radius:inherit;animation:r5-wave 2.8s infinite;pointer-events:none;z-index:-1}
+.r5-social.r5-mail::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,#ff535d44 50%,transparent 70%);clip-path:inset(0 round 12px);animation:r5-mail-flash 4s infinite;pointer-events:none;z-index:-1}
+.r5-social:hover,.r5-social:focus-visible{box-shadow:0 0 20px var(--r5-glow);transform:translateY(-2px);animation-play-state:paused}
+@keyframes r5-social-pulse{0%,100%{box-shadow:0 0 8px var(--r5-glow)}50%{box-shadow:0 0 19px var(--r5-glow)}}
+@keyframes r5-wave{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.14);opacity:0}}
+@keyframes r5-mail-flash{0%,30%,100%{opacity:0}55%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.r5-social,.r5-social::after{animation:none!important;transition:none}}
+
+/* R5.1: compact circular controls, text follows the upper arc. */
+.floating-contact{gap:12px;align-items:center;right:max(12px,env(safe-area-inset-right));max-width:calc(100vw - 24px)}
+.floating-contact .floating-button,.floating-contact .floating-login,.floating-menu .floating-item{position:relative;display:grid;place-items:center;box-sizing:border-box;border-radius:50%;padding:0;min-height:0;gap:0;flex:none;aspect-ratio:1;background:radial-gradient(circle at 35% 24%,#14232d 0%,#05090d 45%,#000 78%);color:#fff}
+.floating-contact .floating-button{width:76px;height:76px;color:#00dcff;overflow:hidden}
+.floating-contact .floating-login{width:62px;height:62px;color:#b9d4ee}
+.floating-contact .floating-button img{width:41px;height:41px;transform:translateY(5px)}
+.floating-contact .floating-login img{width:30px;height:30px;transform:translateY(4px)}
+.floating-contact .floating-menu{width:max-content;max-width:none;grid-template-columns:repeat(2,64px);gap:13px;padding:8px;overflow:visible;border:0;background:transparent;bottom:calc(100% + 12px)}
+.floating-menu .floating-item{width:64px;height:64px;color:var(--r5-color);border:1px solid var(--r5-color);background:radial-gradient(circle at 35% 24%,var(--r5-glow),#05070a 48%,#000 85%)}
+.floating-menu .floating-item img{width:29px;height:29px;transform:translateY(5px);opacity:1}
+.r51-ring-label{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;color:inherit}
+.floating-menu .r5-mail::after{clip-path:circle(49%)}
+@media(max-width:700px){.floating-contact .floating-button{width:68px;height:68px}.floating-contact .floating-login{width:58px;height:58px}.floating-contact .floating-menu{grid-template-columns:repeat(2,60px)}.floating-menu .floating-item{width:60px;height:60px}}
+@media(max-height:420px){.floating-contact .floating-menu{bottom:0;right:calc(100% + 12px)}}
+
+/* R6: elevated fixed controls; horizontal contacts unfold above CTA. */
+.floating-contact{--orb:76px;--social:60px;--gap:12px;right:max(20px,env(safe-area-inset-right));bottom:calc(64px + env(safe-area-inset-bottom));gap:12px;align-items:center;width:var(--orb);max-width:none}
+.floating-contact .floating-button{width:var(--orb);height:var(--orb);animation:r6-heartbeat 3.2s ease-in-out infinite;overflow:hidden}
+.floating-contact .floating-button.open{animation:r6-heartbeat 3.2s ease-in-out infinite}
+.floating-contact .floating-login{width:60px;height:60px;flex:none}
+.floating-contact .floating-menu{position:absolute;right:0;bottom:calc(100% + 18px);width:max-content;max-width:calc(100vw - 36px);display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:var(--gap);padding:0;background:transparent;border:0;overflow:visible;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(22px) scale(.94);transform-origin:right bottom;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .32s}
+.floating-contact .floating-menu.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.floating-contact .floating-menu .floating-item{width:var(--social);height:var(--social);flex:0 0 var(--social);border-radius:50%;padding:0}
+.floating-contact .floating-menu .floating-item img{width:28px;height:28px;opacity:1;filter:none}
+.floating-contact .floating-menu:not(.is-open) .floating-item,.floating-contact .floating-menu:not(.is-open) .floating-item::after{animation-play-state:paused}
+@keyframes r6-heartbeat{0%,100%{transform:scale(1);box-shadow:0 0 12px #00dcff66}16%{transform:scale(1.06);box-shadow:0 0 24px #00dcffaa}28%{transform:scale(1)}40%{transform:scale(1.035);box-shadow:0 0 18px #00dcff99}60%{transform:scale(1);box-shadow:0 0 12px #00dcff66}}
+@media(max-width:700px){.floating-contact{--orb:66px;--social:52px;--gap:10px;right:max(14px,env(safe-area-inset-right));bottom:calc(48px + env(safe-area-inset-bottom));gap:10px}.floating-contact .floating-login{width:54px;height:54px}.floating-contact .floating-menu .floating-item img{width:24px;height:24px}}
+@media(max-height:420px){.floating-contact{bottom:calc(14px + env(safe-area-inset-bottom));--orb:60px;--social:48px;gap:8px}.floating-contact .floating-login{width:48px;height:48px}.floating-contact .floating-menu{right:0;bottom:calc(100% + 12px)}}
+@media(prefers-reduced-motion:reduce){.floating-contact .floating-button,.floating-contact .floating-button.open{animation:none!important}.floating-contact .floating-menu{transition:none!important}}

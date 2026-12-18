@@ -1,6 +1,6 @@
 .footer {
   margin-top: 80px;
-  background: #0b0b0f;
+  background: #000000;
   color: white;
   padding: 50px 2rem 25px;
   border-top: 1px solid rgba(0, 170, 255, 0.25);
@@ -282,3 +282,44 @@
   object-fit: contain;
 
 }
+/* R5: negro absoluto y canales de contacto con identidad propia */
+.footer{background:#000;box-sizing:border-box}
+.footer-bottom{color:#c3cbd4}
+.footer-links{flex-wrap:wrap;gap:14px;max-width:100%;padding:5px}
+.footer-links a.r5-social{gap:8px;min-height:46px;box-sizing:border-box;padding:9px 14px;color:#fff;overflow:visible}
+.footer-links a.r5-social img{width:25px;height:25px;object-fit:contain;flex-shrink:0}
+.footer-links a.r5-social::before{content:none}
+.footer-links a.r5-social:hover{color:#fff;background:#000;transform:translateY(-2px)}
+.footer-links a.r5-social:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:700px){.footer-links{gap:12px}.footer-links a.r5-social{font-size:13px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.footer,.footer-links a{animation:none;transition:none}}
+
+/* R5: efectos eléctricos compartidos, sin WebGL. */
+.r5-social{--r5-color:#00dcff;--r5-glow:#00dcff66;position:relative;isolation:isolate;background:#000;border:1px solid var(--r5-color);box-shadow:0 0 8px var(--r5-glow);border-radius:12px;transition:transform .2s,box-shadow .2s}
+.r5-whatsapp{--r5-color:#25e576;--r5-glow:#25e57666}
+.r5-linkedin{--r5-color:#199cff;--r5-glow:#199cff80;animation:r5-social-pulse 3s infinite .5s}
+.r5-github{--r5-color:#d9bcff;--r5-glow:#c18aff77;animation:r5-social-pulse 3.5s infinite 1s}
+.r5-mail{--r5-color:#ff535d;--r5-glow:#ff535d77;animation:r5-social-pulse 3.8s infinite 1.5s}
+.r5-social.r5-whatsapp::after{content:"";position:absolute;inset:-1px;border:1px solid var(--r5-color);border-radius:inherit;animation:r5-wave 2.8s infinite;pointer-events:none;z-index:-1}
+.r5-social.r5-mail::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,#ff535d44 50%,transparent 70%);clip-path:inset(0 round 12px);animation:r5-mail-flash 4s infinite;pointer-events:none;z-index:-1}
+.r5-social:hover,.r5-social:focus-visible{box-shadow:0 0 20px var(--r5-glow);transform:translateY(-2px);animation-play-state:paused}
+@keyframes r5-social-pulse{0%,100%{box-shadow:0 0 8px var(--r5-glow)}50%{box-shadow:0 0 19px var(--r5-glow)}}
+@keyframes r5-wave{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.14);opacity:0}}
+@keyframes r5-mail-flash{0%,30%,100%{opacity:0}55%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.r5-social,.r5-social::after{animation:none!important;transition:none}}
+
+/* R5.1: spherical social links, no rectangular text badges. */
+.footer{background:#000}
+.footer-links{gap:16px;justify-content:center}
+.footer-links a.r51-sphere{display:grid;place-items:center;position:relative;width:68px;height:68px;min-height:0;aspect-ratio:1;flex:none;padding:0;gap:0;border-radius:50%;border:1px solid var(--r5-color);color:var(--r5-color);background:radial-gradient(circle at 35% 24%,var(--r5-glow),#05070a 48%,#000 85%);overflow:visible}
+.footer-links a.r51-sphere img{width:30px;height:30px;transform:translateY(5px);opacity:1}
+.footer-links a.r51-sphere:hover{color:var(--r5-color);background:#000;box-shadow:0 0 20px var(--r5-glow);transform:translateY(-2px) scale(1.04)}
+.footer-links a.r51-sphere.r5-mail::after{clip-path:circle(49%)}
+.footer-links .r51-ring-label{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:inherit}
+@media(max-width:700px){.footer-links{gap:13px}.footer-links a.r51-sphere{width:60px;height:60px;padding:0}.footer-links a.r51-sphere img{width:26px;height:26px}}
+
+/* R6: same order, clear icons and compact footer. */
+.footer{background:#000000!important}
+.footer-links .r5-whatsapp{order:1}.footer-links .r5-linkedin{order:2}.footer-links .r5-github{order:3}.footer-links .r5-mail{order:4}.footer-links .r5-default{order:5}
+.footer-links a.r51-sphere img{opacity:1;filter:none}
+@media(max-width:400px){.footer-links{gap:10px}.footer-links a.r51-sphere{width:52px;height:52px;flex:0 0 52px}.footer-links a.r51-sphere img{width:24px;height:24px}}

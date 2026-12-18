@@ -95,7 +95,7 @@ function PublicPortfolio({ data }) {
 
       {Array.isArray(data.technologies) && data.technologies.some(t => t.visible !== false) && <SectionBackground variant="lightning"><section className="cc-public-tech" id="technologies"><h2>Tecnologías</h2><div>{data.technologies.filter(t => t.visible !== false).map((t,i)=><span key={t.id||i}>{t.icon && /^(https?:|\/)/.test(t.icon) && <img src={t.icon} alt="" loading="lazy"/>}{t.name}</span>)}</div></section></SectionBackground>}
       <SectionBackground variant={Array.isArray(data.technologies) && data.technologies.some(t => t.visible !== false) ? "logo" : "lightning"}>
-        <Footer data={data.footer || { links: [] }} />
+        <Footer data={data.footer || { links: [] }} contact={data.contact} />
       </SectionBackground>
 
       <FloatingContact data={data.contact} />

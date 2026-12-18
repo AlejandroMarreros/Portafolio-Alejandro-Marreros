@@ -1,3 +1,4 @@
+import SphereLabel from "./SphereLabel";
 import { safeLink } from "../../Dashboard/CMS/contentUtils";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -17,59 +18,58 @@ function FloatingContact({ data }) {
   const findUrl = (label, fallback) => data?.links?.find(item => item.label?.toLowerCase() === label)?.url || fallback;
   return (
     <div className="floating-contact">
-      {open && (
-        <div className="floating-menu">
-          <Link to="/login" className="floating-item" onClick={() => setOpen(false)}>
-            <img src={capibaraLogin} alt="CMS" />
-            <span>CMS</span>
-          </Link>
-
+      <div className={`floating-menu ${open ? "is-open" : ""}`} id="capibara-contact-menu" inert={!open} aria-hidden={!open}>
           <a
             href={safeLink(findUrl("whatsapp", "https://wa.me/51935976512"))}
             target="_blank"
             rel="noreferrer"
-            className="floating-item"
+            className="floating-item r5-social r5-whatsapp" aria-label="WhatsApp"
           >
             <img src={iconWhatsapp} alt="WhatsApp" />
-            <span>WhatsApp</span>
+            <SphereLabel>WHATSAPP</SphereLabel>
           </a>
 
           <a
             href={safeLink(findUrl("linkedin", "https://www.linkedin.com/in/alejandro-marrero-gonzález-4ba545391"))}
             target="_blank"
             rel="noreferrer"
-            className="floating-item"
+            className="floating-item r5-social r5-linkedin" aria-label="LinkedIn"
           >
             <img src={iconLinkedin} alt="LinkedIn" />
-            <span>LinkedIn</span>
-          </a>
-
-          <a href={safeLink(data?.email ? `mailto:${data.email}` : "mailto:zeusmarruecos@gmail.com")} className="floating-item">
-            <img src={iconMail} alt="Correo" />
-            <span>Correo</span>
+            <SphereLabel>LINKEDIN</SphereLabel>
           </a>
 
           <a
             href={safeLink(findUrl("github", "https://github.com/AlejandroMarreros"))}
             target="_blank"
             rel="noreferrer"
-            className="floating-item"
+            className="floating-item r5-social r5-github" aria-label="GitHub"
           >
             <img src={iconGithub} alt="GitHub" />
-            <span>GitHub</span>
+            <SphereLabel>GITHUB</SphereLabel>
           </a>
+          <a href={safeLink(data?.email ? `mailto:${data.email}` : "mailto:zeusmarruecos@gmail.com")} className="floating-item r5-social r5-mail" aria-label="Correo electrónico">
+            <img src={iconMail} alt="Correo" />
+            <SphereLabel>CORREO</SphereLabel>
+          </a>
+
         </div>
-      )}
 
       <button
         type="button"
         className={`floating-button ${open ? "open" : ""}`}
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen(value => !value)}
         aria-expanded={open}
-        aria-label={open ? "Cerrar menú" : "Abrir menú"}
+        aria-controls="capibara-contact-menu"
+        aria-label={open ? "Cerrar contactos" : "Contáctame"}
       >
-        <img src={capibara} alt="Capibara" />
+        <img src={capibara} alt="" />
+        <SphereLabel>CONTÁCTAME</SphereLabel>
       </button>
+      <Link to="/login" className="floating-login" aria-label="Iniciar sesión" onClick={() => setOpen(false)}>
+        <img src={capibaraLogin} alt="" />
+        <SphereLabel>INICIAR SESIÓN</SphereLabel>
+      </Link>
     </div>
   );
 }

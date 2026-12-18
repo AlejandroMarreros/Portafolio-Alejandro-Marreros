@@ -1,8 +1,21 @@
+import SphereLabel from "../../ui/Button/SphereLabel";
 import { safeLink } from "../../Dashboard/CMS/contentUtils";
 import "./Footer.css";
+import iconWhatsapp from "../../../assets/icons/whatsapp.png";
+import iconLinkedin from "../../../assets/icons/linkedin.png";
+import iconMail from "../../../assets/icons/mail.png";
+import iconGithub from "../../../assets/icons/Git.png";
+const visual = (label) => {
+  const name = String(label || "").toLowerCase();
+  if (name.includes("whatsapp")) return ["whatsapp", iconWhatsapp];
+  if (name.includes("linkedin")) return ["linkedin", iconLinkedin];
+  if (name.includes("github")) return ["github", iconGithub];
+  if (/correo|email|e-mail|mail/.test(name)) return ["mail", iconMail];
+  return ["default", null];
+};
 import logoCapibara from "../../../assets/logoNeonCapibara.svg";
 
-const Footer = ({ data }) => {
+const Footer = ({ data, contact }) => {
 
   // Evita errores si los datos aún no cargan
   if (!data || !data.links || !Array.isArray(data.links)) {
@@ -10,8 +23,18 @@ const Footer = ({ data }) => {
   }
 
 
+  // Mantener los enlaces definidos en el CMS y completar canales desde Contacto.
+  const links = [...data.links];
+  for (const link of contact?.links || []) {
+    const [kind] = visual(link.label);
+    if (kind !== "default" && link.url && !links.some(item => visual(item.label)[0] === kind)) links.push(link);
+  }
+  if (contact?.email && !links.some(item => visual(item.label)[0] === "mail")) {
+    links.push({ id: "r5-email", label: "Correo", url: `mailto:${contact.email}` });
+  }
+
   // Buscar WhatsApp
-  const whatsappLink = data.links.find(
+  const whatsappLink = links.find(
     (link) => link.label.toLowerCase() === "whatsapp"
   );
 
@@ -65,7 +88,8 @@ Quedo atento(a) a tu respuesta.
         {/* Enlaces */}
         <div className="footer-links">
 
-          {data.links.map((link) => {
+          {links.map((link, index) => {
+            const [kind, icon] = visual(link.label);
 
 
             // WhatsApp personalizado
@@ -74,14 +98,16 @@ Quedo atento(a) a tu respuesta.
               return (
 
                 <a
-                  key={link.id}
+                  key={link.id ?? index}
+                  className={`r5-social r5-${kind}${icon ? " r51-sphere" : ""}`} aria-label={link.label}
                   href={`https://wa.me/${numeroPhone}?text=${encodeURIComponent(
                     mensajeWhatsApp
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {link.label}
+                  {icon && <img src={icon} alt="" loading="lazy" />}
+                  {icon ? <SphereLabel>{kind === "mail" ? "CORREO" : kind.toUpperCase()}</SphereLabel> : <span>{link.label}</span>}
                 </a>
 
               );
@@ -94,12 +120,14 @@ Quedo atento(a) a tu respuesta.
             return (
 
               <a
-                key={link.id}
+                key={link.id ?? index}
+                  className={`r5-social r5-${kind}${icon ? " r51-sphere" : ""}`} aria-label={link.label}
                 href={safeLink(link.url)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {link.label}
+                {icon && <img src={icon} alt="" loading="lazy" />}
+                  {icon ? <SphereLabel>{kind === "mail" ? "CORREO" : kind.toUpperCase()}</SphereLabel> : <span>{link.label}</span>}
               </a>
 
             );

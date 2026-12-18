@@ -323,3 +323,20 @@
 .footer-links .r5-whatsapp{order:1}.footer-links .r5-linkedin{order:2}.footer-links .r5-github{order:3}.footer-links .r5-mail{order:4}.footer-links .r5-default{order:5}
 .footer-links a.r51-sphere img{opacity:1;filter:none}
 @media(max-width:400px){.footer-links{gap:10px}.footer-links a.r51-sphere{width:52px;height:52px;flex:0 0 52px}.footer-links a.r51-sphere img{width:24px;height:24px}}
+
+
+/* R6.1: footer negro absoluto e independiente */
+
+footer.footer {
+    background: #000000 !important;
+    background-image: none !important;
+    margin-top: 0;
+    opacity: 1;
+    isolation: isolate;
+    animation: none !important;
+}
+
+footer.footer::before,
+footer.footer::after {
+    content: none !important;
+}
